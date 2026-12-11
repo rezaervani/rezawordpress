@@ -1,9 +1,8 @@
 <?php
 
-class Reza_Ervani_Home_Topics extends WP_Widget {
-    const ID_BASE = 'reza_home_topics';
+class Reza_Ervani_Duniaislam_Topics extends WP_Widget {
+    const ID_BASE = 'reza_duniaislam_topics';
     const HOME_AREA = 'home-duniaislam-topics';
-    const MIGRATION_OPTION = 'reza_ervani_duniaislam_topics_initialized';
     const PRIORITY_COUNT = 4;
     const COMPACT_COUNT = 2;
     const MAX_COUNT = 30;
@@ -212,7 +211,7 @@ class Reza_Ervani_Home_Topics extends WP_Widget {
 
     public function widget($args, $instance) {
         echo $args['before_widget'];
-        get_template_part('template-parts/home', 'topics', array(
+        get_template_part('template-parts/home', 'duniaislam-topics', array(
             'settings' => self::settings($instance),
             'widget_id' => $args['widget_id'] ?? wp_unique_id('reza-home-topics-'),
         ));
@@ -220,10 +219,10 @@ class Reza_Ervani_Home_Topics extends WP_Widget {
     }
 }
 
-function reza_ervani_register_home_topics_widget() {
-    register_widget(Reza_Ervani_Home_Topics::class);
+function reza_ervani_register_duniaislam_topics_widget() {
+    register_widget(Reza_Ervani_Duniaislam_Topics::class);
 }
-add_action('widgets_init', 'reza_ervani_register_home_topics_widget');
+add_action('widgets_init', 'reza_ervani_register_duniaislam_topics_widget');
 
 function reza_ervani_enqueue_home_topics_controls() {
     wp_enqueue_style('reza-ervani-home-topics-controls', get_stylesheet_directory_uri() . '/admin/home-topics.css',
@@ -235,45 +234,3 @@ add_action('admin_enqueue_scripts', static function ($hook) {
     }
 });
 add_action('customize_controls_enqueue_scripts', 'reza_ervani_enqueue_home_topics_controls');
-
-function reza_ervani_migrate_home_topics_widget() {
-    $migration = Reza_Ervani_Home_Topics::MIGRATION_OPTION;
-    if (get_option($migration) || is_customize_preview()) {
-        return;
-    }
-
-    $area = Reza_Ervani_Home_Topics::HOME_AREA;
-    $sidebars = (array) get_option('sidebars_widgets', array());
-    if (empty($sidebars[$area])) {
-        $base = Reza_Ervani_Home_Topics::ID_BASE;
-        $option = 'widget_' . $base;
-        $instances = (array) get_option($option, array());
-        $defaults = Reza_Ervani_Home_Topics::settings();
-        // Reuse the saved defaults if their sidebar assignment did not finish.
-        $number = array_search($defaults, $instances, true);
-        if ($number === false) {
-            $number = 2;
-            while (isset($instances[$number])) {
-                $number++;
-            }
-        }
-        $instances[$number] = $defaults;
-        $instances['_multiwidget'] = 1;
-        if (!update_option($option, $instances) && get_option($option) !== $instances) {
-            return;
-        }
-
-        $sidebars = (array) get_option('sidebars_widgets', array());
-        if (empty($sidebars[$area])) {
-            $sidebars[$area] = array($base . '-' . $number);
-        }
-        $sidebars['array_version'] = $sidebars['array_version'] ?? 3;
-        wp_set_sidebars_widgets($sidebars);
-        if (get_option('sidebars_widgets') !== $sidebars) {
-            return;
-        }
-    }
-
-    update_option($migration, 1, false);
-}
-add_action('widgets_init', 'reza_ervani_migrate_home_topics_widget', 95);
