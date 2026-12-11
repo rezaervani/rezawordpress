@@ -4,6 +4,7 @@ require_once __DIR__ . '/includes/homepage-customizer.php';
 require_once __DIR__ . '/includes/editorial-home.php';
 require_once __DIR__ . '/includes/widget-catalog.php';
 require_once __DIR__ . '/includes/home-segments.php';
+require_once __DIR__ . '/includes/archive-explorer.php';
 require_once __DIR__ . '/includes/editorial-widgets.php';
 require_once __DIR__ . '/includes/palestina-topics-migration.php';
 require_once __DIR__ . '/includes/palestina-footer-widgets.php';

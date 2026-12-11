@@ -31,6 +31,7 @@ function reza_ervani_home_segments() {
         'english-sidebar' => array(__('Daftar Artikel Bahasa Inggris', 'mh-healthmag'), $lower_widgets),
         'series-manuscripts' => array(__('Makhthuthah', 'mh-healthmag'), true),
         'home-latest-posts' => array(__('Posting Terakhir', 'mh-healthmag'), $lower_widgets),
+        'home-archive-explorer' => array(__('Penjelajah Arsip Publikasi', 'mh-healthmag'), false),
     );
 }
 

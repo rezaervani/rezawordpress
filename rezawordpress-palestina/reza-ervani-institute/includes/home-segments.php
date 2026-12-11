@@ -28,6 +28,7 @@ function reza_ervani_home_segments() {
         'home-6' => array(__('Area Warisan 6', 'mh-healthmag'), !$editorial),
         'home-news' => array(__('Terkini', 'mh-healthmag'), true),
         'home-latest-posts' => array(__('Posting Terakhir', 'mh-healthmag'), $lower_widgets && get_option('show_on_front') === 'page'),
+        'home-archive-explorer' => array(__('Penjelajah Arsip Publikasi', 'mh-healthmag'), true),
     );
 }
 
