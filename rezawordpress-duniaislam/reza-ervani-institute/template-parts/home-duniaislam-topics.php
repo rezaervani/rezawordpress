@@ -2,7 +2,7 @@
 $settings = $args['settings'];
 $priority = array();
 $compact = array();
-foreach (Reza_Ervani_Home_Topics::categories() as $category) {
+foreach (Reza_Ervani_Duniaislam_Topics::categories() as $category) {
     $slug = $category->slug;
     $layout = $settings['layouts'][$slug] ?? 'compact';
     if ($layout === 'hidden') {
@@ -14,14 +14,14 @@ foreach (Reza_Ervani_Home_Topics::categories() as $category) {
     }
     $expanded = in_array($layout, array('priority', 'double'), true);
     $count = $settings['counts'][$slug] ?? ($expanded
-        ? Reza_Ervani_Home_Topics::PRIORITY_COUNT
-        : Reza_Ervani_Home_Topics::COMPACT_COUNT);
+        ? Reza_Ervani_Duniaislam_Topics::PRIORITY_COUNT
+        : Reza_Ervani_Duniaislam_Topics::COMPACT_COUNT);
     $heading_id = $args['widget_id'] . '-country-' . $category->term_id;
     $parts = array();
     $part_numbers = $layout === 'priority' ? array(2, 3) : ($expanded ? array(2) : array());
     foreach ($part_numbers as $number) {
         $part = $settings['sections'][$slug][$number] ?? array();
-        $term = Reza_Ervani_Home_Topics::subcategory($category, $part['category'] ?? 0);
+        $term = Reza_Ervani_Duniaislam_Topics::subcategory($category, $part['category'] ?? 0);
         if (!$term) {
             continue;
         }
@@ -33,7 +33,7 @@ foreach (Reza_Ervani_Home_Topics::categories() as $category) {
                 'heading_id' => $heading_id . '-part-' . $number,
                 'stories' => reza_ervani_editorial_posts(array(
                     'cat' => $term->term_id,
-                    'numberposts' => $part['count'] ?? Reza_Ervani_Home_Topics::PRIORITY_COUNT,
+                    'numberposts' => $part['count'] ?? Reza_Ervani_Duniaislam_Topics::PRIORITY_COUNT,
                 )),
             );
         }

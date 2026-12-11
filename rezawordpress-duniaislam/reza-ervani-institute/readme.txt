@@ -58,6 +58,17 @@ https://pixabay.com/de/skater-park-urban-stra%C3%9Fe-bande-1443435/
 Changelog
 ==================================
 
+= v2.0.2 =
+* Buang promosi MH dan aset lawas tanpa rujukan. Gunakan daftar artikel editorial saat halaman atau hasil pencarian kosong.
+
+= v2.0.1 =
+* Gunakan template dan aset editorial mandiri pada arsip tanggal, termasuk arsip bulanan.
+
+= v2.0.0 =
+* Gunakan katalog sepuluh widget yang sama dengan tema utama dan Palestina.
+* Tambahkan sakelar segmen beranda dan pindahkan pilihan negara, gaya, subkategori, dan batas artikel ke widget Rubrik Beranda Dunia Islam.
+* Bersihkan penempatan widget MH dan area warisan yang kosong.
+
 = v1.2.61 =
 * Pisahkan semua artikel negara dan setiap rubrik subkategori dengan pilihan gaya dan batas judul per bagian.
 

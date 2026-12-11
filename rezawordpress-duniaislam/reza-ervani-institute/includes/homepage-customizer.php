@@ -50,12 +50,6 @@ function reza_ervani_customize_homepage($customizer) {
             'input_attrs' => array('min' => 0, 'step' => 1),
             'sanitize' => 'absint',
         ),
-        'reza_ervani_show_home_categories' => array(
-            'default' => get_theme_mod('reza_ervani_editorial_home', true),
-            'label' => __('Tampilkan bagian artikel per kategori', 'mh-healthmag'),
-            'type' => 'checkbox',
-            'sanitize' => 'rest_sanitize_boolean',
-        ),
         'reza_ervani_home_categories' => array(
             'default' => get_theme_mod('reza_ervani_editorial_home', true) ? reza_ervani_editorial_category_defaults() : '',
             'label' => __('Kategori dan urutannya', 'mh-healthmag'),
@@ -84,12 +78,6 @@ function reza_ervani_customize_homepage($customizer) {
             'input_attrs' => array('min' => 1, 'max' => 8, 'step' => 1),
             'sanitize' => 'reza_ervani_sanitize_home_article_count',
         ),
-        'reza_ervani_editorial_widgets' => array(
-            'default' => true,
-            'label' => __('Tampilkan widget di bawah beranda editorial', 'mh-healthmag'),
-            'type' => 'checkbox',
-            'sanitize' => 'rest_sanitize_boolean',
-        ),
     );
 
     foreach ($editorial_controls as $id => $control) {
@@ -108,7 +96,7 @@ function reza_ervani_customize_home_ad($customizer) {
     $section = 'reza_ervani_home_ad';
     $customizer->add_section($section, array(
         'title' => __('Iklan Beranda', 'mh-healthmag'),
-        'description' => __('Slot responsif setelah rubrik beranda, menggunakan skrip AdSense yang sudah terpasang di situs.', 'mh-healthmag'),
+        'description' => __('Slot responsif setelah Fiqh Muyassar, menggunakan skrip AdSense yang sudah terpasang di situs.', 'mh-healthmag'),
         'panel' => 'mh_theme_options',
     ));
 

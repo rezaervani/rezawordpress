@@ -1,0 +1,155 @@
+:root {
+    --reza-paper: #fcfaf4;
+    --reza-green: #2d5247;
+    --reza-serif: Georgia, "Times New Roman", serif;
+}
+
+.reza-date-page {
+    margin: 0;
+    line-height: 1.55;
+}
+
+.reza-date-page *,
+.reza-date-page *::before,
+.reza-date-page *::after {
+    box-sizing: border-box;
+}
+
+:where(.reza-date-page h1, .reza-date-page h2, .reza-date-page h3, .reza-date-page p) {
+    margin: 0;
+}
+
+:where(.reza-date-page a) {
+    color: inherit;
+    text-decoration: none;
+}
+
+:where(.reza-date-page img) {
+    max-inline-size: 100%;
+    block-size: auto;
+}
+
+:where(.reza-date-page button, .reza-date-page input, .reza-date-page select) {
+    font: inherit;
+}
+
+:where(.reza-date-page .reza-editorial-nav ul, .reza-date-page .reza-archive-path ul) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.reza-date-page .screen-reader-text:not(:focus) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+.reza-date-page > .screen-reader-text:focus {
+    position: absolute;
+    z-index: 10;
+    inset-block-start: .5rem;
+    inset-inline-start: .5rem;
+    padding: .5rem .75rem;
+    background: var(--reza-paper);
+}
+
+.reza-date-page .reza-masthead-search input {
+    border: 1px solid var(--reza-rule);
+    border-radius: 0;
+    padding: .45rem .55rem;
+}
+
+.reza-date-archive .reza-archive-empty {
+    color: var(--reza-muted);
+}
+
+.reza-date-footer-masthead,
+.reza-date-footer-credits {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .6rem 1.25rem;
+}
+
+.reza-date-footer-masthead {
+    padding-block: .9rem 1.35rem;
+    border-block-start: 3px double var(--reza-green);
+}
+
+.reza-date-footer-masthead .reza-date-footer-brand {
+    color: var(--reza-green);
+    font: 700 clamp(1.4rem, 3.3vw, 2rem)/1.1 var(--reza-serif);
+    letter-spacing: -.035em;
+    overflow-wrap: anywhere;
+}
+
+.reza-date-footer-masthead .reza-date-footer-top {
+    color: var(--reza-green);
+    font-size: .75rem;
+    font-weight: 700;
+}
+
+.reza-date-footer a:hover {
+    text-decoration: underline;
+    text-underline-offset: .17em;
+}
+
+.reza-date-footer-widgets {
+    columns: 5 13rem;
+    column-gap: 1.6rem;
+    padding-block-end: .8rem;
+    font-size: .82rem;
+}
+
+.reza-date-footer-widget {
+    break-inside: avoid;
+    margin-block-end: 1rem;
+    overflow-wrap: anywhere;
+}
+
+.reza-date-footer-widget-title {
+    margin-block-end: .5rem;
+    color: var(--reza-green);
+    font: 720 .75rem/1.35 var(--reza-sans);
+    letter-spacing: .045em;
+    text-transform: uppercase;
+}
+
+.reza-date-footer-widget :where(p, ul, ol) {
+    margin-block: 0 .5rem;
+}
+
+.reza-date-footer-widget :where(ul, ol) {
+    padding-inline-start: 1.2em;
+}
+
+.reza-date-footer-widget select {
+    inline-size: 100%;
+    min-block-size: 2.2rem;
+    border: 1px solid var(--reza-rule);
+    padding-inline: .5rem;
+    color: var(--reza-green);
+    background: transparent;
+}
+
+.reza-date-footer-copyright {
+    border-block-start: 1px solid var(--reza-rule);
+    padding-block: .75rem 1rem;
+    color: var(--reza-muted);
+    font-size: .75rem;
+}
+
+@media (max-width: 599px) {
+    .reza-date-footer-widgets {
+        columns: 2 9.5rem;
+        column-gap: 1rem;
+    }
+}
