@@ -58,6 +58,9 @@ https://pixabay.com/de/skater-park-urban-stra%C3%9Fe-bande-1443435/
 Changelog
 ==================================
 
+= v2.0.1 =
+* Gunakan template dan aset editorial mandiri pada arsip tanggal, termasuk arsip bulanan.
+
 = v2.0.0 =
 * Gunakan katalog sepuluh widget yang sama dengan situs utama.
 * Tambahkan sakelar segmen beranda. Pertahankan setelan dan penempatan Rubrik Beranda Palestina saat upgrade.

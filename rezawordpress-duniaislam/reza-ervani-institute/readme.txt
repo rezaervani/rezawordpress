@@ -58,6 +58,9 @@ https://pixabay.com/de/skater-park-urban-stra%C3%9Fe-bande-1443435/
 Changelog
 ==================================
 
+= v2.0.1 =
+* Gunakan template dan aset editorial mandiri pada arsip tanggal, termasuk arsip bulanan.
+
 = v2.0.0 =
 * Gunakan katalog sepuluh widget yang sama dengan tema utama dan Palestina.
 * Tambahkan sakelar segmen beranda dan pindahkan pilihan negara, gaya, subkategori, dan batas artikel ke widget Rubrik Beranda Dunia Islam.
