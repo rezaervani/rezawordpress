@@ -21,8 +21,4 @@
 	</h4>
 	<?php get_search_form(); ?>
 </div>
-<div class="404-recent-articles mh-widget-col-2"><?php
-	$instance = array('title' => esc_html__('Recent Articles', 'mh-magazine-lite'), 'postcount' => '6', 'sticky' => 1);
-	$args = array('before_widget' => '<div class="mh-widget">', 'after_widget' => '</div>', 'before_title' => '<h4 class="mh-widget-title"><span class="mh-widget-title-inner">', 'after_title' => '</span></h4>');
-	the_widget('mh_custom_posts_widget', $instance , $args); ?>
-</div>
+<?php get_template_part('template-parts/latest', 'suggestions'); ?>

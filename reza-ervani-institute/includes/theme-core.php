@@ -6,20 +6,6 @@ $mh_magazine_lite_data    = wp_get_theme('reza-ervani-institute');
 $mh_magazine_lite_version = $mh_magazine_lite_data['Version'];
 $mh_magazine_lite_options = get_option('mh_magazine_lite_options');
 
-/***** Check if Active Theme is Official Theme / Child Theme by MH Themes *****/
-
-function mh_magazine_lite_official_theme() {
-    $active_theme        = wp_get_theme();
-    $active_theme_author = $active_theme['Author'];
-
-    if (strpos($active_theme_author, 'mhthemes.com') !== false) {
-        $official_theme = true;
-    } else {
-        $official_theme = false;
-    }
-    return $official_theme;
-}
-
 /***** Custom Hooks *****/
 
 function mh_before_header() { do_action('mh_before_header'); }
@@ -115,15 +101,6 @@ if (!function_exists('mh_magazine_lite_scripts')) {
     }
 }
 add_action('wp_enqueue_scripts', 'mh_magazine_lite_scripts');
-
-if (!function_exists('mh_magazine_lite_admin_scripts')) {
-    function mh_magazine_lite_admin_scripts($hook) {
-        if ('appearance_page_magazine' === $hook || 'widgets.php' === $hook) {
-            wp_enqueue_style('mh-admin', get_template_directory_uri() . '/admin/admin.css');
-        }
-    }
-}
-add_action('admin_enqueue_scripts', 'mh_magazine_lite_admin_scripts');
 
 /***** Register Widget Areas / Sidebars *****/
 
@@ -251,10 +228,6 @@ if (!function_exists('mh_magazine_lite_widgets_init')) {
 add_action('widgets_init', 'mh_magazine_lite_widgets_init');
 
 /***** Include Several Functions *****/
-
-if (is_admin()) {
-    require_once __DIR__ . '/../admin/admin.php';
-}
 
 require_once __DIR__ . '/mh-customizer.php';
 require_once __DIR__ . '/mh-custom-functions.php';
