@@ -8,6 +8,13 @@ $count = count($args['posts']);
         <h2 id="<?php echo esc_attr($heading); ?>"><?php esc_html_e('Terbaru', 'mh-healthmag'); ?></h2>
         <?php if ($count > 1) : ?>
             <div class="reza-category-slider-controls" data-category-controls hidden>
+                <button type="button" data-category-autoplay aria-controls="<?php echo esc_attr($items); ?>"
+                    data-play-label="<?php esc_attr_e('Putar slide otomatis', 'mh-healthmag'); ?>"
+                    data-pause-label="<?php esc_attr_e('Jeda slide otomatis', 'mh-healthmag'); ?>"
+                    aria-label="<?php esc_attr_e('Jeda slide otomatis', 'mh-healthmag'); ?>">
+                    <span data-category-pause-icon aria-hidden="true">Ⅱ</span>
+                    <span data-category-play-icon aria-hidden="true" hidden>▸</span>
+                </button>
                 <button type="button" data-category-prev aria-controls="<?php echo esc_attr($items); ?>"
                     aria-label="<?php esc_attr_e('Artikel sebelumnya', 'mh-healthmag'); ?>"><span aria-hidden="true">←</span></button>
                 <span data-category-counter aria-live="polite" aria-atomic="true"><?php echo esc_html('1 / ' . $count); ?></span>
