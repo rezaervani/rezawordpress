@@ -58,6 +58,9 @@ https://pixabay.com/de/skater-park-urban-stra%C3%9Fe-bande-1443435/
 Changelog
 ==================================
 
+= v2.0.3 =
+* Tambahkan penjelajah arsip tahun dan bulan di beranda, aktif secara bawaan untuk paket situs ini.
+
 = v2.0.2 =
 * Buang promosi MH dan aset lawas tanpa rujukan. Gunakan daftar artikel editorial saat halaman atau hasil pencarian kosong.
 

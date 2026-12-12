@@ -91,5 +91,6 @@ $english_category_ids = array_column($english_sections, 'category_id');
             <?php get_template_part('template-parts/editorial', 'series', $manuscripts + array('square_images' => true)); ?>
         <?php endif; ?>
         <?php reza_ervani_home_sidebar('home-latest-posts'); ?>
+        <?php get_template_part('template-parts/archive', 'explorer'); ?>
     </div>
 </main>
