@@ -4,7 +4,7 @@ $menus = array(
     'top_nav' => __('Layanan dan kategori', 'mh-healthmag'),
 );
 $today = current_datetime();
-$brand_tag = (is_category() || is_date()) ? 'div' : 'h1';
+$brand_tag = reza_ervani_uses_editorial_home() ? 'h1' : 'div';
 ?>
 <a class="screen-reader-text" href="#main-content"><?php esc_html_e('Lewati ke konten', 'mh-healthmag'); ?></a>
 <header class="reza-masthead google-anno-skip">

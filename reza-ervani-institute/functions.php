@@ -51,20 +51,15 @@ function mh_healthmag_styles() {
     $base_css = $legacy_parent ? '/style.css' : '/magazine.css';
     wp_enqueue_style('mh-magazine-lite', get_template_directory_uri() . $base_css, array(), $mh_healthmag_version);
     wp_enqueue_style('mh-healthmag', get_stylesheet_uri(), array('mh-magazine-lite'), $mh_healthmag_version);
-    $editorial_masthead = reza_ervani_uses_editorial_home() || is_category();
+    $editorial_masthead = reza_ervani_uses_editorial_masthead();
     $editorial_page = reza_ervani_uses_editorial_page();
     $rubric_widgets = is_active_widget(false, false, Reza_Ervani_Palestina_Topics::ID_BASE, true)
         || is_active_widget(false, false, Reza_Ervani_Duniaislam_Topics::ID_BASE, true);
-    if ($editorial_masthead || $rubric_widgets || $editorial_page || is_singular('post') || is_active_widget(false, false, Reza_Ervani_Posting_Ads::ID_BASE, true)
-        || is_active_widget(false, false, Reza_Ervani_Category_Grid::ID_BASE, true)
-        || is_active_widget(false, false, Reza_Ervani_Article_List::ID_BASE, true)
-        || is_active_widget(false, false, Reza_Ervani_Spotlight::ID_BASE, true)) {
-        wp_enqueue_style('reza-ervani-editorial', get_stylesheet_directory_uri() . '/editorial.css', array('mh-healthmag'), $mh_healthmag_version);
-    }
+    wp_enqueue_style('reza-ervani-editorial', get_stylesheet_directory_uri() . '/editorial.css', array('mh-healthmag'), $mh_healthmag_version);
     if ($editorial_masthead) {
         wp_enqueue_script('reza-ervani-editorial', get_stylesheet_directory_uri() . '/js/editorial.js', array(), $mh_healthmag_version, true);
     }
-    if (is_category() || $rubric_widgets || reza_ervani_uses_editorial_home()) {
+    if ($editorial_masthead || $rubric_widgets) {
         wp_enqueue_style('reza-ervani-category', get_stylesheet_directory_uri() . '/category.css', array('reza-ervani-editorial'), $mh_healthmag_version);
     }
     if (is_category()) {
@@ -73,7 +68,7 @@ function mh_healthmag_styles() {
             wp_enqueue_script('reza-category-slider', get_theme_file_uri('/js/category-slider.js'), array(), $mh_healthmag_version, true);
         }
     }
-    if (is_singular('post') || $editorial_page) {
+    if (is_single() || is_attachment() || $editorial_page) {
         wp_enqueue_style('reza-ervani-article', get_stylesheet_directory_uri() . '/article.css', array('reza-ervani-editorial'), $mh_healthmag_version);
     }
     if ($editorial_page) {

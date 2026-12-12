@@ -8,14 +8,9 @@ function reza_ervani_uses_editorial_page() {
     return is_page() && !is_page_template('homepage.php');
 }
 
-function reza_ervani_editorial_body_class($classes) {
-    if (reza_ervani_uses_editorial_home() || reza_ervani_uses_editorial_page() || is_category() || is_singular('post')) {
-        $classes[] = 'reza-editorial';
-    }
-
-    return $classes;
+function reza_ervani_uses_editorial_masthead() {
+    return !is_singular() || is_page_template('homepage.php') || reza_ervani_uses_editorial_home();
 }
-add_filter('body_class', 'reza_ervani_editorial_body_class');
 
 function reza_ervani_editorial_hijri_date(DateTimeImmutable $date) {
     $utc = new DateTimeZone('UTC');
