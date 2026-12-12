@@ -58,6 +58,9 @@ https://pixabay.com/de/skater-park-urban-stra%C3%9Fe-bande-1443435/
 Changelog
 ==================================
 
+= v2.0.6 =
+* Ringkas tampilan slide kategori dan tambahkan pemutaran otomatis dengan tombol jeda.
+
 = v2.0.5 =
 * Desain ulang halaman kategori dengan slide artikel terbaru, rubrik subkategori teratas, dan penjelajah arsip khusus kategori.
 
