@@ -23,11 +23,20 @@ $track = wp_unique_id('reza-archive-years-');
             <h2 id="<?php echo esc_attr($heading); ?>"><?php esc_html_e('Arsip Publikasi', 'mh-healthmag'); ?></h2>
             <p><?php esc_html_e('Geser daftar tahun, lalu pilih periode yang ingin dibaca.', 'mh-healthmag'); ?></p>
         </div>
-        <div class="reza-archive-explorer-arrows" data-archive-arrows hidden>
-            <button type="button" data-archive-prev aria-controls="<?php echo esc_attr($track); ?>"
-                aria-label="<?php esc_attr_e('Geser ke tahun yang lebih baru', 'mh-healthmag'); ?>"><span aria-hidden="true">←</span></button>
-            <button type="button" data-archive-next aria-controls="<?php echo esc_attr($track); ?>"
-                aria-label="<?php esc_attr_e('Geser ke tahun yang lebih lama', 'mh-healthmag'); ?>"><span aria-hidden="true">→</span></button>
+        <div class="reza-archive-explorer-actions">
+            <div class="reza-archive-explorer-arrows" data-archive-arrows hidden>
+                <button type="button" data-archive-prev aria-controls="<?php echo esc_attr($track); ?>"
+                    aria-label="<?php esc_attr_e('Geser ke tahun yang lebih baru', 'mh-healthmag'); ?>"><span aria-hidden="true">←</span></button>
+                <button type="button" data-archive-next aria-controls="<?php echo esc_attr($track); ?>"
+                    aria-label="<?php esc_attr_e('Geser ke tahun yang lebih lama', 'mh-healthmag'); ?>"><span aria-hidden="true">→</span></button>
+            </div>
+            <button type="button" class="reza-archive-explorer-enlarge" data-archive-enlarge hidden
+                aria-haspopup="dialog" aria-expanded="false"
+                aria-label="<?php esc_attr_e('Perbesar arsip', 'mh-healthmag'); ?>"
+                title="<?php esc_attr_e('Perbesar arsip', 'mh-healthmag'); ?>"
+                data-minimize-label="<?php esc_attr_e('Perkecil arsip', 'mh-healthmag'); ?>">
+                <span aria-hidden="true" class="reza-archive-explorer-size-icon"></span>
+            </button>
         </div>
     </header>
 

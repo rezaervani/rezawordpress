@@ -30,6 +30,80 @@ document.querySelectorAll('[data-archive-explorer]').forEach((explorer) => {
         next.disabled = track.scrollLeft >= limit - 2;
     }
 
+    function addArchiveDialog() {
+        const button = explorer.querySelector('[data-archive-enlarge]');
+        const dialog = document.createElement('dialog');
+        if (!button || typeof dialog.showModal !== 'function') {
+            return;
+        }
+
+        const root = document.documentElement;
+        const enlargeLabel = button.getAttribute('aria-label');
+        let placeholder;
+        let pageX;
+        let pageY;
+
+        dialog.className = 'reza-archive-explorer-dialog';
+        dialog.setAttribute('aria-labelledby', explorer.getAttribute('aria-labelledby'));
+        document.body.append(dialog);
+
+        function setButton(isOpen) {
+            const label = isOpen ? button.dataset.minimizeLabel : enlargeLabel;
+            button.setAttribute('aria-label', label);
+            button.setAttribute('aria-expanded', String(isOpen));
+            button.setAttribute('aria-haspopup', isOpen ? 'false' : 'dialog');
+            button.title = label;
+        }
+
+        function restorePanel() {
+            if (!placeholder || dialog.open) {
+                return;
+            }
+
+            const yearOffset = track.scrollLeft;
+            placeholder.replaceWith(explorer);
+            placeholder = null;
+            root.classList.remove('reza-archive-dialog-open');
+            setButton(false);
+            track.scrollLeft = yearOffset;
+            updateArrows();
+            button.focus({ preventScroll: true });
+            window.scrollTo({ left: pageX, top: pageY, behavior: 'instant' });
+        }
+
+        button.addEventListener('click', () => {
+            if (dialog.open) {
+                dialog.close();
+                restorePanel();
+                return;
+            }
+
+            pageX = window.scrollX;
+            pageY = window.scrollY;
+            const yearOffset = track.scrollLeft;
+            placeholder = document.createElement('div');
+            placeholder.setAttribute('aria-hidden', 'true');
+            placeholder.style.blockSize = explorer.getBoundingClientRect().height + 'px';
+            placeholder.style.marginBlockStart = getComputedStyle(explorer).marginBlockStart;
+            explorer.before(placeholder);
+
+            dialog.append(explorer);
+            setButton(true);
+            root.classList.add('reza-archive-dialog-open');
+            dialog.showModal();
+            if (!year) {
+                chooseYear(years[0]);
+            }
+            dialog.scrollTop = 0;
+            track.scrollLeft = yearOffset;
+            updateArrows();
+            button.focus({ preventScroll: true });
+        });
+
+        dialog.addEventListener('close', restorePanel);
+        button.hidden = false;
+    }
+
     function scrollYears(direction) {
         track.scrollBy({
             left: direction * track.clientWidth * 0.8,
@@ -241,6 +315,7 @@ document.querySelectorAll('[data-archive-explorer]').forEach((explorer) => {
     more.addEventListener('click', () => loadArticles(month, page + 1));
 
     updateArrows();
+    addArchiveDialog();
     if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver((entries) => {
             if (entries.some((entry) => entry.isIntersecting)) {

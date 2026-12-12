@@ -296,3 +296,128 @@
         scroll-behavior: auto !important;
     }
 }
+
+.reza-archive-explorer-actions {
+    display: flex;
+    flex: none;
+    align-self: start;
+    align-items: center;
+    gap: .55rem;
+}
+
+.reza-archive-explorer button.reza-archive-explorer-enlarge {
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border-radius: .33rem;
+    background: #f8f7ee;
+    color: var(--archive-dark);
+}
+
+.reza-archive-explorer button.reza-archive-explorer-enlarge[hidden] {
+    display: none;
+}
+
+.reza-archive-explorer-size-icon {
+    position: relative;
+    display: block;
+    inline-size: 1rem;
+    block-size: 1rem;
+}
+
+.reza-archive-explorer-size-icon::before,
+.reza-archive-explorer-size-icon::after {
+    position: absolute;
+    inline-size: .48rem;
+    block-size: .48rem;
+    content: "";
+}
+
+.reza-archive-explorer-size-icon::before {
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    border-block-start: 2px solid;
+    border-inline-start: 2px solid;
+}
+
+.reza-archive-explorer-size-icon::after {
+    inset-block-end: 0;
+    inset-inline-end: 0;
+    border-block-end: 2px solid;
+    border-inline-end: 2px solid;
+}
+
+.reza-archive-explorer-enlarge[aria-expanded="true"] .reza-archive-explorer-size-icon::before {
+    inset: 50% 0 auto;
+    inline-size: auto;
+    block-size: 0;
+    border-inline-start: 0;
+    transform: translateY(-50%);
+}
+
+.reza-archive-explorer-enlarge[aria-expanded="true"] .reza-archive-explorer-size-icon::after {
+    display: none;
+}
+
+:root.reza-archive-dialog-open {
+    overflow: hidden;
+}
+
+.reza-archive-explorer-dialog {
+    box-sizing: border-box;
+    position: fixed;
+    inset: 0;
+    inline-size: min(1460px, calc(100% - 2rem));
+    max-inline-size: none;
+    max-block-size: min(88vh, 68rem);
+    max-block-size: min(88dvh, 68rem);
+    margin: auto;
+    padding: 0;
+    border: 1px solid #8eaa9b;
+    border-radius: .42rem;
+    background: #fbf9f2;
+    box-shadow: 0 24px 80px rgb(16 32 25 / 35%);
+    overflow: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block-start: 8rem;
+}
+
+.reza-archive-explorer-dialog::backdrop {
+    background: rgb(18 34 29 / 66%);
+}
+
+.reza-archive-explorer-dialog .reza-archive-explorer {
+    margin: 0;
+    border-inline: 0;
+    border-block-end: 0;
+}
+
+.reza-archive-explorer-dialog .reza-archive-explorer-head {
+    position: sticky;
+    z-index: 1;
+    inset-block-start: 0;
+    border-block-end: 1px solid var(--archive-line);
+}
+
+@media (max-width: 580px) {
+    .reza-archive-explorer-actions {
+        gap: .28rem;
+    }
+
+    .reza-archive-explorer button.reza-archive-explorer-enlarge {
+        inline-size: 2.4rem;
+        block-size: 2.4rem;
+    }
+
+    .reza-archive-explorer-dialog {
+        inline-size: calc(100% - 1rem);
+        scroll-padding-block-start: 9rem;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .reza-archive-explorer-dialog[open] {
+        animation: reza-archive-rise .24s ease-out both;
+    }
+}
