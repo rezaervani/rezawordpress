@@ -2,17 +2,12 @@
 get_header();
 $category = get_queried_object();
 $ancestors = array_reverse(get_ancestors($category->term_id, 'category', 'taxonomy'));
-$children = get_categories(array(
-    'parent' => $category->term_id,
-    'orderby' => 'name',
-    'pad_counts' => true,
-));
-$previewed_posts = array();
-$topic_sections = array();
-if ($children && !is_paged()) {
-    require_once __DIR__ . '/includes/category-archive.php';
-    $topic_sections = reza_ervani_archive_topic_sections($category, $previewed_posts);
-}
+$children = reza_ervani_category_children($category->term_id);
+$period = reza_ervani_category_period();
+$is_landing = !is_paged() && !$period;
+$slides = $is_landing ? array_slice($wp_query->posts, 0, 5) : array();
+$previewed = array_fill_keys(wp_list_pluck($slides, 'ID'), true);
+$rubrics = $is_landing ? reza_ervani_category_rubrics($category, $children, $previewed) : array();
 ?>
 <main id="main-content" class="reza-editorial-wrap reza-category-archive">
     <?php mh_before_page_content(); ?>
@@ -48,58 +43,58 @@ if ($children && !is_paged()) {
         <?php endif; ?>
     </header>
 
+    <?php if ($slides) : ?>
+        <?php get_template_part('template-parts/category', 'slider', array('posts' => $slides)); ?>
+    <?php endif; ?>
+
+    <?php if ($rubrics) : ?>
+        <div class="reza-category-rubrics">
+            <?php get_template_part('template-parts/category', 'topics', array(
+                'sections' => $rubrics,
+                'preserve_layout' => true,
+            )); ?>
+            <?php wp_reset_postdata(); ?>
+        </div>
+    <?php endif; ?>
+
     <div class="reza-archive-feed">
+        <?php if ($period) : ?>
+            <header class="reza-category-feed-head">
+                <h2><?php echo esc_html($period['month'] ? $GLOBALS['wp_locale']->get_month($period['month']) . ' ' . $period['year'] : (string) $period['year']); ?></h2>
+                <a href="<?php echo esc_url(get_category_link($category)); ?>">
+                    <?php esc_html_e('Semua terbitan', 'mh-healthmag'); ?> <span aria-hidden="true">→</span>
+                </a>
+            </header>
+        <?php endif; ?>
+
         <?php if (have_posts()) : ?>
-            <?php if ($topic_sections) :
-                get_template_part('template-parts/category', 'topics', array('sections' => $topic_sections));
-                wp_reset_postdata();
-            elseif (!is_paged()) :
-                $remaining_posts = $wp_query->post_count - 1;
-                $companion_count = min(3, $remaining_posts);
-                ?>
-                <div class="reza-archive-spread<?php echo $companion_count ? ' reza-archive-spread-with-companions' : ''; ?>">
-                    <?php
-                    the_post();
-                    get_template_part('template-parts/category', 'story', array('featured' => true));
-                    ?>
-                    <?php if ($companion_count) : ?>
-                        <div class="reza-archive-companions">
-                            <?php for ($index = 0; $index < $companion_count; $index++) :
-                                the_post();
-                                get_template_part('template-parts/category', 'story', array(
-                                    'show_image' => $index === 0,
-                                    'show_excerpt' => false,
-                                ));
-                            endfor; ?>
-                        </div>
-                    <?php endif; ?>
-                </div>
-            <?php endif; ?>
-            <?php
-            $has_remaining_posts = !$topic_sections || array_diff(wp_list_pluck($wp_query->posts, 'ID'), array_keys($previewed_posts));
-            if ($has_remaining_posts && have_posts()) : ?>
-                <?php if ($topic_sections) : ?>
+            <?php if (array_diff(wp_list_pluck($wp_query->posts, 'ID'), array_keys($previewed))) : ?>
+                <?php if ($is_landing) : ?>
                     <h2 class="reza-archive-more-title"><?php esc_html_e('Artikel lainnya', 'mh-healthmag'); ?></h2>
                 <?php endif; ?>
                 <div class="reza-archive-grid">
                     <?php while (have_posts()) :
                         the_post();
-                        if (isset($previewed_posts[get_the_ID()])) {
+                        if (isset($previewed[get_the_ID()])) {
                             continue;
                         }
-                        get_template_part('template-parts/category', 'story', array('heading_level' => $topic_sections ? 3 : 2));
+                        get_template_part('template-parts/category', 'story', array('heading_level' => $is_landing || $period ? 3 : 2));
                     endwhile; ?>
                 </div>
             <?php endif; ?>
+        <?php else : ?>
+            <p class="reza-archive-empty"><?php esc_html_e('Belum ada artikel untuk pilihan ini.', 'mh-healthmag'); ?></p>
+        <?php endif; ?>
+
+        <?php get_template_part('template-parts/archive', 'explorer', array('category' => $category->term_id, 'period' => $period)); ?>
+        <div data-archive-pagination>
             <?php the_posts_pagination(array(
                 'mid_size' => 1,
                 'prev_text' => __('Sebelumnya', 'mh-healthmag'),
                 'next_text' => __('Berikutnya', 'mh-healthmag'),
                 'screen_reader_text' => __('Navigasi arsip kategori', 'mh-healthmag'),
             )); ?>
-        <?php else : ?>
-            <p class="reza-archive-empty"><?php esc_html_e('Belum ada artikel di kategori ini.', 'mh-healthmag'); ?></p>
-        <?php endif; ?>
+        </div>
     </div>
 </main>
 <?php get_footer(); ?>

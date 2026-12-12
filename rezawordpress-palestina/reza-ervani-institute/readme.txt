@@ -58,6 +58,9 @@ https://pixabay.com/de/skater-park-urban-stra%C3%9Fe-bande-1443435/
 Changelog
 ==================================
 
+= v2.0.5 =
+* Desain ulang halaman kategori dengan slide artikel terbaru, rubrik subkategori teratas, dan penjelajah arsip khusus kategori.
+
 = v2.0.4 =
 * Tambahkan mode perbesar dan perkecil Arsip Publikasi tanpa mengulang pilihan tahun, bulan, atau daftar judul.
 

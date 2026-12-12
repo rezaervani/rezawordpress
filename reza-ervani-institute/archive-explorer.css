@@ -14,7 +14,7 @@
 }
 
 .reza-archive-explorer [hidden],
-.reza-home-news [data-archive-pagination][hidden] {
+:is(.reza-home-news, .reza-category-archive) [data-archive-pagination][hidden] {
     display: none;
 }
 

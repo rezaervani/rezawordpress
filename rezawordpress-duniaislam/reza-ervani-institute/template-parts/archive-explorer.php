@@ -1,19 +1,27 @@
 <?php
-if (!reza_ervani_archive_explorer_on_home()) {
+$category_id = (int) ($args['category'] ?? 0);
+if (!$category_id && !reza_ervani_archive_explorer_on_home()) {
     return;
 }
 
-$years = array_keys(reza_ervani_archive_explorer_calendar());
+$years = array_keys(reza_ervani_archive_explorer_calendar($category_id));
 if (!$years) {
     return;
 }
 
 $heading = wp_unique_id('reza-archive-heading-');
+$endpoint = rest_url('reza-ervani/v1/archive-explorer');
+if ($category_id) {
+    $endpoint = add_query_arg('category_id', $category_id, $endpoint);
+}
+$period = $args['period'] ?? array();
 $track = wp_unique_id('reza-archive-years-');
 ?>
 <section class="reza-archive-explorer" aria-labelledby="<?php echo esc_attr($heading); ?>"
     data-archive-explorer
-    data-endpoint="<?php echo esc_url(rest_url('reza-ervani/v1/archive-explorer')); ?>"
+    data-endpoint="<?php echo esc_url($endpoint); ?>"
+    data-initial-year="<?php echo esc_attr($period['year'] ?? ''); ?>"
+    data-initial-month="<?php echo esc_attr($period['month'] ?? ''); ?>"
     data-loading="<?php esc_attr_e('Memuat artikel…', 'mh-healthmag'); ?>"
     data-empty="<?php esc_attr_e('Belum ada artikel pada periode ini.', 'mh-healthmag'); ?>"
     data-error="<?php esc_attr_e('Daftar artikel gagal dimuat. Gunakan tautan arsip atau coba lagi.', 'mh-healthmag'); ?>"
@@ -44,7 +52,7 @@ $track = wp_unique_id('reza-archive-years-');
         <ul id="<?php echo esc_attr($track); ?>" class="reza-archive-explorer-years" data-archive-years>
             <?php foreach ($years as $year) : ?>
                 <li>
-                    <a href="<?php echo esc_url(get_year_link($year)); ?>" data-archive-year="<?php echo esc_attr($year); ?>">
+                    <a href="<?php echo esc_url($category_id ? reza_ervani_category_period_url($category_id, $year) : get_year_link($year)); ?>" data-archive-year="<?php echo esc_attr($year); ?>">
                         <?php echo esc_html($year); ?>
                     </a>
                 </li>
