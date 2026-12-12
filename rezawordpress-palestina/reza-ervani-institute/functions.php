@@ -4,6 +4,7 @@ require_once __DIR__ . '/includes/homepage-customizer.php';
 require_once __DIR__ . '/includes/editorial-home.php';
 require_once __DIR__ . '/includes/widget-catalog.php';
 require_once __DIR__ . '/includes/home-segments.php';
+require_once __DIR__ . '/includes/category-archive.php';
 require_once __DIR__ . '/includes/archive-explorer.php';
 require_once __DIR__ . '/includes/editorial-widgets.php';
 require_once __DIR__ . '/includes/palestina-topics-migration.php';
@@ -67,6 +68,12 @@ function mh_healthmag_styles() {
     }
     if ($editorial_masthead || $rubric_widgets) {
         wp_enqueue_style('reza-ervani-category', get_stylesheet_directory_uri() . '/category.css', array('reza-ervani-editorial'), $mh_healthmag_version);
+    }
+    if (is_category()) {
+        wp_enqueue_style('reza-category-front', get_theme_file_uri('/category-front.css'), array('reza-ervani-category'), $mh_healthmag_version);
+        if (!is_paged() && !reza_ervani_category_period()) {
+            wp_enqueue_script('reza-category-slider', get_theme_file_uri('/js/category-slider.js'), array(), $mh_healthmag_version, true);
+        }
     }
     if (is_singular('post') || $editorial_page) {
         wp_enqueue_style('reza-ervani-article', get_stylesheet_directory_uri() . '/article.css', array('reza-ervani-editorial'), $mh_healthmag_version);

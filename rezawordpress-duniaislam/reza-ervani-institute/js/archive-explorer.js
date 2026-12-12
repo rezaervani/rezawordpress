@@ -1,6 +1,7 @@
 document.querySelectorAll('[data-archive-explorer]').forEach((explorer) => {
     const track = explorer.querySelector('[data-archive-years]');
     const years = Array.from(track.querySelectorAll('[data-archive-year]'));
+    const selectedYear = years.find((link) => link.dataset.archiveYear === explorer.dataset.initialYear);
     const arrows = explorer.querySelector('[data-archive-arrows]');
     const prev = explorer.querySelector('[data-archive-prev]');
     const next = explorer.querySelector('[data-archive-next]');
@@ -92,7 +93,7 @@ document.querySelectorAll('[data-archive-explorer]').forEach((explorer) => {
             root.classList.add('reza-archive-dialog-open');
             dialog.showModal();
             if (!year) {
-                chooseYear(years[0]);
+                chooseInitialPeriod();
             }
             dialog.scrollTop = 0;
             track.scrollLeft = yearOffset;
@@ -220,17 +221,25 @@ document.querySelectorAll('[data-archive-explorer]').forEach((explorer) => {
         }
     }
 
-    function chooseYear(link) {
+    function chooseYear(link, initialMonth = 0) {
         year?.removeAttribute('aria-current');
         year = link;
         month = 0;
         page = 1;
         year.setAttribute('aria-current', 'true');
+        const offset = year.getBoundingClientRect().left - track.getBoundingClientRect().left;
+        if (offset < 0 || offset + year.offsetWidth > track.clientWidth) {
+            track.scrollLeft += offset;
+        }
         detail.hidden = false;
         months.replaceChildren();
         period.textContent = year.dataset.archiveYear;
         periodLink.href = year.href;
-        loadArticles(0);
+        loadArticles(initialMonth);
+    }
+
+    function chooseInitialPeriod() {
+        chooseYear(selectedYear ?? years[0], selectedYear ? Number(explorer.dataset.initialMonth) : 0);
     }
 
     prev.addEventListener('click', () => scrollYears(-1));
@@ -321,12 +330,12 @@ document.querySelectorAll('[data-archive-explorer]').forEach((explorer) => {
             if (entries.some((entry) => entry.isIntersecting)) {
                 observer.disconnect();
                 if (!year) {
-                    chooseYear(years[0]);
+                    chooseInitialPeriod();
                 }
             }
         }, { rootMargin: '160px' });
         observer.observe(explorer);
     } else {
-        chooseYear(years[0]);
+        chooseInitialPeriod();
     }
 });

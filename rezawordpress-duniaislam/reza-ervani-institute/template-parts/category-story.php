@@ -6,8 +6,12 @@ $heading = 'h' . min(6, max(2, (int) ($args['heading_level'] ?? 2)));
 $title = reza_ervani_editorial_title(get_post());
 $url = get_permalink();
 $protected = post_password_required();
+$image_attributes = array('alt' => '');
+if (!empty($args['image_loading'])) {
+    $image_attributes['loading'] = $args['image_loading'];
+}
 $image = $show_image && !$protected
-    ? get_the_post_thumbnail(get_the_ID(), $args['image_size'] ?? ($featured ? 'medium_large' : 'mh-magazine-lite-medium'), array('alt' => ''))
+    ? get_the_post_thumbnail(get_the_ID(), $args['image_size'] ?? ($featured ? 'medium_large' : 'mh-magazine-lite-medium'), $image_attributes)
     : '';
 
 $excerpt = '';
