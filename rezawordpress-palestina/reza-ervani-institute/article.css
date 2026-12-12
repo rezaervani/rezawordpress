@@ -275,3 +275,20 @@
     font: 700 1.16rem/1.3 var(--reza-serif);
     overflow-wrap: anywhere;
 }
+
+.reza-attachment .reza-article-hero img {
+    inline-size: auto;
+    max-inline-size: 100%;
+    max-block-size: 70vh;
+    object-fit: contain;
+    margin-inline: auto;
+}
+
+.reza-attachment-back,
+.reza-attachment-file a {
+    color: var(--reza-green);
+    font-family: var(--reza-sans);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: .16em;
+}

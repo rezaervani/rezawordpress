@@ -19,7 +19,7 @@
                         </figure>
                     <?php endif; ?>
                     <?php the_content(); ?>
-                    <?php if (!post_password_required()) : ?>
+                    <?php if (is_singular('post') && !post_password_required()) : ?>
                         <?php foreach (reza_ervani_article_inline_ad_areas() as $area => $minimum_words) : ?>
                             <?php get_template_part('template-parts/article', 'advertisement', array('area' => $area, 'minimum_words' => $minimum_words)); ?>
                         <?php endforeach; ?>

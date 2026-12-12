@@ -58,6 +58,10 @@ https://pixabay.com/de/skater-park-urban-stra%C3%9Fe-bande-1443435/
 Changelog
 ==================================
 
+= v2.0.7 =
+* Terapkan layout editorial pada pencarian, arsip, halaman 404, konten khusus, dan lampiran.
+* Hapus integrasi WooCommerce dari tema.
+
 = v2.0.6 =
 * Ringkas tampilan slide kategori dan tambahkan pemutaran otomatis dengan tombol jeda.
 

@@ -1,4 +1,4 @@
-#main-content:is(.reza-category-archive, .reza-date-archive) {
+#main-content:is(.reza-category-archive, .reza-date-archive, .reza-editorial-listing) {
     --reza-archive-column-gap: clamp(1rem, 2vw, 1.75rem);
     float: none;
     width: var(--reza-wrap-width);
@@ -395,14 +395,14 @@
     }
 }
 
-:is(.reza-category-archive, .reza-date-archive) .nav-links {
+:is(.reza-category-archive, .reza-date-archive, .reza-editorial-listing) .nav-links {
     display: flex;
     flex-wrap: wrap;
     gap: .45rem;
     margin-block-start: 1.5rem;
 }
 
-:is(.reza-category-archive, .reza-date-archive) .page-numbers {
+:is(.reza-category-archive, .reza-date-archive, .reza-editorial-listing) .page-numbers {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -416,8 +416,8 @@
     font-size: .83rem;
 }
 
-:is(.reza-category-archive, .reza-date-archive) .page-numbers.current,
-:is(.reza-category-archive, .reza-date-archive) a.page-numbers:hover {
+:is(.reza-category-archive, .reza-date-archive, .reza-editorial-listing) .page-numbers.current,
+:is(.reza-category-archive, .reza-date-archive, .reza-editorial-listing) a.page-numbers:hover {
     border-color: var(--reza-green);
     background: var(--reza-green);
     color: var(--reza-paper);
@@ -508,4 +508,65 @@
     :is(.reza-archive-topic-branch, .reza-archive-topic:only-child) > .reza-archive-topic-grid .reza-archive-topic-stories {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
+}
+
+.reza-listing-header .reza-archive-path {
+    margin-block-end: .85rem;
+}
+
+.reza-listing-avatar {
+    display: block;
+    inline-size: 4.5rem;
+    block-size: 4.5rem;
+    margin: 0 auto .65rem;
+    border: 1px solid var(--reza-rule);
+    border-radius: 50%;
+}
+
+.reza-listing-search {
+    display: flex;
+    inline-size: min(100%, 36rem);
+    margin: 1.05rem auto 0;
+    text-align: start;
+}
+
+.reza-listing-search input,
+.reza-listing-search button {
+    box-sizing: border-box;
+    min-block-size: 2.8rem;
+    padding: .65rem .9rem;
+    border: 1px solid var(--reza-green);
+    border-radius: 0;
+    font: 600 .9rem/1.2 var(--reza-sans);
+}
+
+.reza-listing-search input {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    margin: 0;
+    background: var(--reza-paper);
+    color: var(--reza-ink);
+}
+
+.reza-listing-search button {
+    flex-shrink: 0;
+    background: var(--reza-green);
+    color: var(--reza-paper);
+    cursor: pointer;
+}
+
+.reza-listing-search button:hover {
+    background: var(--reza-ink);
+}
+
+.reza-listing-count {
+    margin-block-end: .95rem;
+    color: var(--reza-muted);
+    font: 600 .8rem/1.4 var(--reza-sans);
+}
+
+.reza-editorial-listing .reza-archive-empty {
+    margin-block: 1.4rem;
+    color: var(--reza-muted);
+    text-align: center;
 }

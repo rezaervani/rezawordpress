@@ -232,11 +232,3 @@ add_action('widgets_init', 'mh_magazine_lite_widgets_init');
 require_once __DIR__ . '/mh-customizer.php';
 require_once __DIR__ . '/mh-custom-functions.php';
 require_once __DIR__ . '/mh-compatibility.php';
-
-/***** Add Support for WooCommerce *****/
-
-include_once(ABSPATH . 'wp-admin/includes/plugin.php');
-
-if (is_plugin_active('woocommerce/woocommerce.php')) {
-    require_once __DIR__ . '/../woocommerce/mh-custom-woocommerce.php';
-}

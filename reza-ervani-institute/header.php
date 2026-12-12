@@ -9,14 +9,12 @@
 <?php endif; ?>
 <?php wp_head(); ?>
 </head>
-<body id="mh-mobile" <?php body_class(); ?> itemscope="itemscope" itemtype="https://schema.org/WebPage">
+<body id="mh-mobile" <?php body_class('reza-editorial'); ?> itemscope="itemscope" itemtype="https://schema.org/WebPage">
 <?php wp_body_open(); ?>
 <?php mh_before_header();
-if (reza_ervani_uses_editorial_home() || is_category()) {
+if (reza_ervani_uses_editorial_masthead()) {
     get_template_part('template-parts/editorial', 'header');
-} elseif (is_singular('post') || reza_ervani_uses_editorial_page()) {
-    get_template_part('template-parts/article', 'header');
 } else {
-    get_template_part('content', 'header');
+    get_template_part('template-parts/article', 'header');
 }
 mh_after_header(); ?>
