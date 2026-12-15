@@ -99,7 +99,7 @@ class Reza_Ervani_Network_Feed_Widget extends WP_Widget {
     public function widget($args, $instance) {
         $settings = $this->settings($instance);
         $posts = Reza_Ervani_Network_Feed::posts($settings['source'], $settings['category'], $settings['count']);
-        if (!$posts) {
+        if (!$posts && !is_customize_preview()) {
             if (isset(self::home_sections()[$args['id'] ?? ''])) {
                 // Reserve this widget's desktop position even when its feed is empty.
                 echo $args['before_widget'] . $args['after_widget'];
@@ -115,6 +115,11 @@ class Reza_Ervani_Network_Feed_Widget extends WP_Widget {
             ?><a href="<?php echo esc_url($site['url']); ?>"><?php echo esc_html($title); ?></a><?php
             echo $args['after_title'];
         endif;
+        if (!$posts) {
+            echo '<p class="reza-network-preview-note">' . esc_html__('Belum ada artikel tersimpan untuk pratinjau rubrik ini.', 'mh-healthmag') . '</p>';
+            echo $args['after_widget'];
+            return;
+        }
         ?>
         <ul class="reza-network-articles">
             <?php foreach ($posts as $index => $post) :
