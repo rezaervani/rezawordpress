@@ -12,7 +12,7 @@ $heading = $args['widget_id'] ? $args['widget_id'] . '-title' : wp_unique_id('re
         <ul class="reza-book-shelf-grid">
             <?php foreach ($args['books'] as $book) : ?>
                 <li>
-                    <a class="reza-book-card" href="<?php echo esc_url(get_permalink($book['post'])); ?>">
+                    <a class="reza-book-card" href="<?php echo esc_url($book['url']); ?>">
                         <span class="reza-book-card-cover">
                             <?php echo wp_get_attachment_image($book['cover'], 'medium', false, array(
                                 'alt' => '',
@@ -20,12 +20,12 @@ $heading = $args['widget_id'] ? $args['widget_id'] . '-title' : wp_unique_id('re
                                 'sizes' => '(min-width: 1120px) 180px, (min-width: 700px) 23vw, 44vw',
                             )); ?>
                         </span>
-                        <h3><?php echo esc_html(reza_ervani_editorial_title($book['post'])); ?></h3>
+                        <h3><?php echo esc_html($book['title']); ?></h3>
                     </a>
                 </li>
             <?php endforeach; ?>
         </ul>
     <?php else : ?>
-        <p class="reza-book-shelf-empty"><?php esc_html_e('Tambahkan Sampul Buku potret pada artikel terbit di salah satu kategori koleksi.', 'mh-healthmag'); ?></p>
+        <p class="reza-book-shelf-empty"><?php esc_html_e('Tambahkan Sampul Buku potret di Editor Kategori untuk koleksi ini.', 'mh-healthmag'); ?></p>
     <?php endif; ?>
 </section>

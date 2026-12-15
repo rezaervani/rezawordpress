@@ -4,6 +4,9 @@ require_once __DIR__ . '/includes/homepage-customizer.php';
 require_once __DIR__ . '/includes/editorial-home.php';
 require_once __DIR__ . '/includes/widget-catalog.php';
 require_once __DIR__ . '/includes/home-segments.php';
+require_once __DIR__ . '/includes/home-order.php';
+
+const REZA_ERVANI_HOME_SITE = 'palestina';
 require_once __DIR__ . '/includes/category-archive.php';
 require_once __DIR__ . '/includes/archive-explorer.php';
 require_once __DIR__ . '/includes/editorial-widgets.php';
