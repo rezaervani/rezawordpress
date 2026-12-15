@@ -1,0 +1,59 @@
+.reza-book-shelf {
+    padding-block: 1.45rem 1.75rem;
+    border-block-start: 1px solid var(--reza-ink);
+}
+
+.reza-book-shelf-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.3rem clamp(.7rem, 2vw, 1.5rem);
+    list-style: none;
+}
+
+.reza-book-card {
+    display: grid;
+    gap: .6rem;
+}
+
+.reza-book-card-cover {
+    display: grid;
+    aspect-ratio: 2 / 3;
+    place-items: center;
+    overflow: hidden;
+    background: #eee9dc;
+    box-shadow: 0 1px 2px #201e192a;
+}
+
+.reza-book-card-cover img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+}
+
+.reza-book-card h3 {
+    color: inherit;
+    font: 700 1.05rem/1.26 var(--reza-serif);
+    overflow-wrap: anywhere;
+}
+
+.reza-book-card:hover h3 {
+    text-decoration: underline;
+    text-underline-offset: .15em;
+}
+
+.reza-book-shelf-empty {
+    color: var(--reza-muted);
+}
+
+@media (min-width: 700px) {
+    .reza-book-shelf-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1120px) {
+    .reza-book-shelf-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+}
