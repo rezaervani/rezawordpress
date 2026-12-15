@@ -4,6 +4,8 @@ require_once __DIR__ . '/spotlight-widget.php';
 require_once __DIR__ . '/category-grid-widget.php';
 require_once __DIR__ . '/article-list-widget.php';
 require_once __DIR__ . '/series-widget.php';
+require_once __DIR__ . '/book-cover.php';
+require_once __DIR__ . '/book-shelf-widget.php';
 require_once __DIR__ . '/widget-preview-labels.php';
 require_once __DIR__ . '/network-feed.php';
 require_once __DIR__ . '/network-feed-widget.php';

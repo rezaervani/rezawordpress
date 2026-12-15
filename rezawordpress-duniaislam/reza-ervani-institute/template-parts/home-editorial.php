@@ -52,6 +52,7 @@
             </section>
         <?php endforeach; ?>
 
+        <?php reza_ervani_home_sidebar(Reza_Ervani_Book_Shelf::HOME_AREA); ?>
         <?php reza_ervani_home_sidebar(Reza_Ervani_Series_Widget::HOME_AREA); ?>
         <?php if (reza_ervani_home_segment_visible(Reza_Ervani_Smart_Ad::MIDDLE_AREA)) : ?>
             <?php get_template_part('template-parts/editorial', 'ad'); ?>

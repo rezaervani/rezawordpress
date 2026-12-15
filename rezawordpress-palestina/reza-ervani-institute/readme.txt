@@ -58,6 +58,9 @@ https://pixabay.com/de/skater-park-urban-stra%C3%9Fe-bande-1443435/
 Changelog
 ==================================
 
+= v2.1.0 =
+* Tambahkan segmen Buku di beranda, widget Koleksi Buku, dan pilihan Sampul Buku potret di editor artikel.
+
 = v2.0.9 =
 * Tambahkan widget Seri Artikel dan area tersendiri untuk mengatur urutan seri beranda.
 * Tampilkan penanda nama widget dalam Live Preview.

@@ -16,6 +16,7 @@
         <?php if (reza_ervani_home_segment_visible('home-categories')) : ?>
             <?php get_template_part('template-parts/home', 'categories'); ?>
         <?php endif; ?>
+        <?php reza_ervani_home_sidebar(Reza_Ervani_Book_Shelf::HOME_AREA); ?>
         <?php reza_ervani_home_sidebar(Reza_Ervani_Series_Widget::HOME_AREA); ?>
         <?php reza_ervani_home_sidebar('home-latest-posts'); ?>
     </main>

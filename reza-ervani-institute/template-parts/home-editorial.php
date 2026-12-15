@@ -59,6 +59,7 @@ $english_category_ids = array_column($english_sections, 'category_id');
     <?php endforeach; ?>
     <?php reza_ervani_home_sidebar(Reza_Ervani_Palestina_Topics::HOME_AREA); ?>
     <?php reza_ervani_home_sidebar(Reza_Ervani_Duniaislam_Topics::HOME_AREA); ?>
+    <?php reza_ervani_home_sidebar(Reza_Ervani_Book_Shelf::HOME_AREA); ?>
     <?php reza_ervani_home_sidebar(Reza_Ervani_Series_Widget::HOME_AREA); ?>
     <?php if (reza_ervani_home_segment_visible(Reza_Ervani_Smart_Ad::MIDDLE_AREA)
         && ($series_category_ids || is_active_sidebar(Reza_Ervani_Smart_Ad::MIDDLE_AREA))) : ?>
