@@ -24,7 +24,7 @@
             $collection_category_ids = reza_ervani_home_widget_category_ids(Reza_Ervani_Posting_Ads::ID_BASE, $collection_areas);
             get_template_part('template-parts/editorial', 'categories', array(
                 'featured_id' => $featured ? $featured->ID : 0,
-                'excluded_category_ids' => array_filter(array_merge($grid_category_ids, $collection_category_ids)),
+                'excluded_category_ids' => array_filter(array_merge($grid_category_ids, $collection_category_ids, Reza_Ervani_Series_Widget::displayed_categories())),
             ));
         }
 
@@ -52,6 +52,7 @@
             </section>
         <?php endforeach; ?>
 
+        <?php reza_ervani_home_sidebar(Reza_Ervani_Series_Widget::HOME_AREA); ?>
         <?php if (reza_ervani_home_segment_visible(Reza_Ervani_Smart_Ad::MIDDLE_AREA)) : ?>
             <?php get_template_part('template-parts/editorial', 'ad'); ?>
         <?php endif; ?>

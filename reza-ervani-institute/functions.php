@@ -7,6 +7,14 @@ require_once __DIR__ . '/includes/home-segments.php';
 require_once __DIR__ . '/includes/category-archive.php';
 require_once __DIR__ . '/includes/archive-explorer.php';
 require_once __DIR__ . '/includes/editorial-widgets.php';
+
+add_filter('reza_ervani_default_series_widgets', static function () {
+    return array(
+        'series-fiqh-muyassar' => array('fiqh-muyassar', null),
+        'series-fathul-qarib' => array('fathul-qarib-al-mujib', __('Fathul Qarib al-Mujib', 'mh-healthmag')),
+        'series-fatwa-lajnah' => array('fatwa-lajnah-daimah-saudi-arabia', __('Fatwa Lajnah Daimah', 'mh-healthmag')),
+    );
+});
 if (defined('WP_CLI') && WP_CLI) {
     require_once __DIR__ . '/includes/video-migration.php';
 }

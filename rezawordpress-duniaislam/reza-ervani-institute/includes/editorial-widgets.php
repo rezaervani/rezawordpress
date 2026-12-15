@@ -121,6 +121,14 @@ function reza_ervani_register_editorial_sidebars() {
     }
 
     register_sidebar(array(
+        'id' => Reza_Ervani_Series_Widget::HOME_AREA,
+        'name' => __('Beranda – Seri Artikel', 'mh-healthmag'),
+        'description' => __('Tambahkan dan urutkan widget Seri Artikel untuk mengatur deretan kartu di beranda.', 'mh-healthmag'),
+        'before_widget' => '<div id="%1$s" class="%2$s">',
+        'after_widget' => '</div>',
+    ));
+
+    register_sidebar(array(
         'id' => 'home-video-gallery',
         'name' => __('Video Gallery Beranda', 'mh-healthmag'),
         'description' => __('Area lebar penuh di bawah koleksi untuk widget Galeri Video – Reza Ervani Institute.', 'mh-healthmag'),

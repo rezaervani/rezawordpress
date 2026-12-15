@@ -75,13 +75,15 @@ function reza_ervani_editorial_title($post) {
     return $title !== '' ? $title : __('Tanpa judul', 'mh-healthmag');
 }
 
-function reza_ervani_editorial_series($slug, $title = null) {
-    $category = get_category_by_slug($slug);
+function reza_ervani_editorial_series($category, $title = null, $count = 5) {
+    if (!$category instanceof WP_Term) {
+        $category = get_category_by_slug($category);
+    }
     if (!$category) {
         return array();
     }
 
-    $stories = reza_ervani_editorial_posts(array('cat' => $category->term_id, 'numberposts' => 5));
+    $stories = reza_ervani_editorial_posts(array('cat' => $category->term_id, 'numberposts' => $count));
     if (!$stories) {
         return array();
     }

@@ -58,6 +58,10 @@ https://pixabay.com/de/skater-park-urban-stra%C3%9Fe-bande-1443435/
 Changelog
 ==================================
 
+= v2.0.9 =
+* Tambahkan widget Seri Artikel dan area tersendiri untuk mengatur urutan seri beranda.
+* Tampilkan penanda nama widget dalam Live Preview.
+
 = v2.0.8 =
 * Hapus area widget lama yang kosong sebelum WordPress menyiapkan panel Widget di Customizer.
 * Gunakan artikel jaringan tersimpan dalam Live Preview agar Customizer tidak menunggu permintaan ke situs sumber.

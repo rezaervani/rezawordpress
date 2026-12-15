@@ -15,6 +15,7 @@ function reza_ervani_home_segments() {
         'home-network-duniaislam' => array(__('Jaringan Situs – Dunia Islam', 'mh-healthmag'), false),
         Reza_Ervani_Palestina_Topics::HOME_AREA => array(__('Rubrik Palestina', 'mh-healthmag'), $show_categories),
         Reza_Ervani_Duniaislam_Topics::HOME_AREA => array(__('Rubrik Dunia Islam', 'mh-healthmag'), false),
+        Reza_Ervani_Series_Widget::HOME_AREA => array(__('Seri Artikel', 'mh-healthmag'), true),
         Reza_Ervani_Smart_Ad::MIDDLE_AREA => array(__('Iklan Tengah', 'mh-healthmag'), true),
         'home-1' => array(__('Widget Lebar Penuh', 'mh-healthmag'), $lower_widgets),
         Reza_Ervani_Posting_Ads::HOME_AREA => array(__('Posting dan Iklan', 'mh-healthmag'), $lower_widgets),
