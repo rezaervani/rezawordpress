@@ -1,7 +1,9 @@
 <?php
 $category = $args['category'];
 $archive_url = get_category_link($category->term_id);
-$title_id = 'reza-editorial-series-title-' . $category->term_id;
+$title_id = empty($args['widget_id'])
+    ? wp_unique_id('reza-editorial-series-title-')
+    : $args['widget_id'] . '-title';
 ?>
 <section class="reza-editorial-series<?php echo !empty($args['square_images']) ? ' reza-editorial-series-square' : ''; ?>" aria-labelledby="<?php echo esc_attr($title_id); ?>">
     <header class="reza-editorial-series-header">

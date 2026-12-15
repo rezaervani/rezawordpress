@@ -1,0 +1,38 @@
+:where([data-reza-widget-preview]) {
+    position: relative;
+    scroll-margin-block-start: 1.1rem;
+}
+
+[data-reza-widget-preview]::after {
+    content: attr(data-reza-widget-preview);
+    position: absolute;
+    z-index: 3;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    box-sizing: border-box;
+    max-inline-size: 100%;
+    padding: .22rem .5rem;
+    overflow: hidden;
+    transform: translateY(-65%);
+    border: 1px solid #f7f4ea;
+    border-radius: .2rem;
+    background: #25453a;
+    color: #fff;
+    font: 650 .7rem/1.35 system-ui, sans-serif;
+    text-align: start;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.reza-series-widget-empty {
+    margin-block: 1rem;
+    padding: .85rem;
+    border: 1px dashed var(--reza-rule);
+}
+
+:is(#customize-controls, #widgets-right) .widget-title :is(h3, h4) {
+    line-height: 1.35;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
