@@ -58,6 +58,10 @@ https://pixabay.com/de/skater-park-urban-stra%C3%9Fe-bande-1443435/
 Changelog
 ==================================
 
+= v2.1.1 =
+* Pindahkan Sampul Buku ke Editor Kategori.
+* Tambahkan pengurutan segmen beranda di Customizer dan pintasan panel lipat di halaman Widgets.
+
 = v2.1.0 =
 * Tambahkan segmen Buku di beranda, widget Koleksi Buku, dan pilihan Sampul Buku potret di editor artikel.
 

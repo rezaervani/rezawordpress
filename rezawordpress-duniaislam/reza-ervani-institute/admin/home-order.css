@@ -1,0 +1,38 @@
+.reza-home-order {
+    margin: 0;
+    list-style: none;
+}
+
+.reza-home-order li {
+    display: flex;
+    align-items: center;
+    gap: .3rem;
+    margin-block: .35rem;
+    padding: .35rem;
+    border: 1px solid #c3c4c7;
+    background: #fff;
+}
+
+.reza-home-order .reza-segment-handle {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: .35rem;
+    min-width: 0;
+    cursor: grab;
+}
+
+.reza-home-order .dashicons {
+    flex-shrink: 0;
+}
+
+.reza-home-order .button {
+    min-width: 30px;
+    padding: 0 5px;
+}
+
+.reza-home-order .ui-sortable-placeholder {
+    visibility: visible !important;
+    border-style: dashed;
+    background: #f0f6fc;
+}

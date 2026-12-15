@@ -1191,6 +1191,14 @@ body:not(.reza-editorial) :is(.reza-spotlight-widget, .reza-posting-ads-widget, 
     margin-block-end: 1.65rem;
 }
 
+.reza-editorial-category-widget-rows:has(+ .reza-editorial-category-widget-rows) {
+    margin-block-end: 0;
+}
+
+.reza-editorial-category-widget-rows + .reza-editorial-category-widget-rows .reza-editorial-widget-columns {
+    border-block-start: 0;
+}
+
 .reza-editorial-widget-columns {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
