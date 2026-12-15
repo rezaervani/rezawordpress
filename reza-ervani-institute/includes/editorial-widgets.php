@@ -445,7 +445,13 @@ function reza_ervani_remove_empty_legacy_home_widget_areas() {
         }
     }
 }
-add_action('wp_loaded', 'reza_ervani_remove_empty_legacy_home_widget_areas', 25);
+// Core registers Customizer widget sections at priority 1. Keep their sidebar registry in sync.
+add_action('customize_register', 'reza_ervani_remove_empty_legacy_home_widget_areas', 0, 0);
+add_action('wp_loaded', static function () {
+    if (!is_customize_preview()) {
+        reza_ervani_remove_empty_legacy_home_widget_areas();
+    }
+}, 25);
 
 
 function reza_ervani_retired_editorial_category_ids() {

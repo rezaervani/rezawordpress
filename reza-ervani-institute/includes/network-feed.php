@@ -1,6 +1,9 @@
 <?php
 
 class Reza_Ervani_Network_Feed {
+    private const CACHE_PREFIX = 'reza_network_';
+    private const STALE_LIFETIME = 7 * DAY_IN_SECONDS;
+
     public static function sources() {
         return array(
             'palestina' => array('name' => __('Palestina', 'mh-healthmag'), 'url' => 'https://rezaervani.com/palestina/'),
@@ -41,7 +44,16 @@ class Reza_Ervani_Network_Feed {
             return array();
         }
         $url = $sources[$source]['url'];
-        return self::cached("posts-$source-$category-$count", 15 * MINUTE_IN_SECONDS, static function () use ($source, $url, $category, $count) {
+        $id = "posts-$source-$category-$count";
+        $snapshot_key = self::CACHE_PREFIX . "preview-posts-$source-$category";
+        if (is_customize_preview()) {
+            // The iframe must be ready even when a network site is slow or unavailable.
+            $entry = get_transient(self::CACHE_PREFIX . $id);
+            $posts = $entry['items'] ?? get_transient($snapshot_key);
+            return is_array($posts) ? array_slice($posts, 0, $count) : array();
+        }
+
+        return self::cached($id, 15 * MINUTE_IN_SECONDS, static function () use ($source, $url, $category, $count, $snapshot_key) {
             $query = array(
                 'per_page' => $count,
                 'orderby' => 'date',
@@ -74,6 +86,9 @@ class Reza_Ervani_Network_Feed {
                     'timestamp' => $date ? strtotime($date . ' UTC') : false,
                     'summary' => !$posts ? self::summary($item['excerpt']['rendered'] ?? '', $title) : '',
                 );
+            }
+            if ($posts) {
+                set_transient($snapshot_key, $posts, self::STALE_LIFETIME);
             }
             return $posts;
         });
@@ -118,7 +133,7 @@ class Reza_Ervani_Network_Feed {
     }
 
     private static function cached($id, $lifetime, $load) {
-        $key = 'reza_network_' . $id;
+        $key = self::CACHE_PREFIX . $id;
         $entry = get_transient($key);
         $items = $entry['items'] ?? array();
         if (($entry['refresh_after'] ?? 0) > time() || get_transient($key . '_retry')) {
@@ -131,7 +146,7 @@ class Reza_Ervani_Network_Feed {
         if (is_wp_error($loaded)) {
             return $items;
         }
-        set_transient($key, array('items' => $loaded, 'refresh_after' => time() + $lifetime), 7 * DAY_IN_SECONDS);
+        set_transient($key, array('items' => $loaded, 'refresh_after' => time() + $lifetime), self::STALE_LIFETIME);
         delete_transient($key . '_retry');
         return $loaded;
     }
