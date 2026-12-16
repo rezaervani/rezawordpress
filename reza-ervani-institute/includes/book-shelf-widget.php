@@ -30,23 +30,55 @@ class Reza_Ervani_Book_Shelf extends WP_Widget {
         $title_id = $this->get_field_id('title');
         $categories_id = $this->get_field_id('categories');
         $count_id = $this->get_field_id('postcount');
+        $categories = get_categories(array('hide_empty' => false, 'orderby' => 'name'));
+        $names = wp_list_pluck($categories, 'name', 'term_id');
+        $labels = array();
+        foreach ($categories as $category) {
+            $parent = $names[$category->parent] ?? '';
+            $labels[$category->term_id] = $parent ? $category->name . ' — ' . $parent : $category->name;
+        }
+        $selected = array_intersect_key($labels, array_flip($settings['categories']));
         ?>
         <p>
             <label for="<?php echo esc_attr($title_id); ?>"><?php esc_html_e('Judul koleksi', 'mh-healthmag'); ?></label>
             <input class="widefat" type="text" id="<?php echo esc_attr($title_id); ?>" name="<?php echo esc_attr($this->get_field_name('title')); ?>"
                 value="<?php echo esc_attr($settings['title']); ?>" placeholder="<?php esc_attr_e('Buku', 'mh-healthmag'); ?>">
         </p>
-        <p>
-            <label for="<?php echo esc_attr($categories_id); ?>"><?php esc_html_e('Kategori buku', 'mh-healthmag'); ?></label>
-            <select class="widefat" id="<?php echo esc_attr($categories_id); ?>" name="<?php echo esc_attr($this->get_field_name('categories')); ?>[]" multiple size="6">
-                <?php foreach (get_categories(array('hide_empty' => false, 'orderby' => 'name')) as $category) : ?>
-                    <option value="<?php echo esc_attr($category->term_id); ?>" <?php selected(in_array((int) $category->term_id, $settings['categories'], true)); ?>>
-                        <?php echo esc_html($category->name); ?>
-                    </option>
+        <fieldset class="reza-book-category-picker" data-reza-book-categories>
+            <legend><?php esc_html_e('Kategori buku', 'mh-healthmag'); ?></legend>
+            <div><?php esc_html_e('Kategori dipilih', 'mh-healthmag'); ?></div>
+            <ul class="reza-book-category-selected" data-category-selected <?php if (!$selected) { echo 'hidden'; } ?>>
+                <?php foreach ($selected as $id => $label) : ?>
+                    <li><button type="button" data-category-remove="<?php echo esc_attr($id); ?>"
+                        aria-label="<?php echo esc_attr(sprintf(__('Hapus %s dari pilihan', 'mh-healthmag'), $label)); ?>">
+                        <?php echo esc_html($label); ?> <span aria-hidden="true">×</span>
+                    </button></li>
                 <?php endforeach; ?>
-            </select>
-            <span class="description"><?php esc_html_e('Pilih satu atau beberapa kategori. Tahan Ctrl atau Command untuk memilih beberapa kategori di desktop. Jika kosong, segmen memakai kategori dengan slug buku. Subkategori turut disertakan.', 'mh-healthmag'); ?></span>
-        </p>
+            </ul>
+            <div class="description" data-category-none-selected <?php if ($selected) { echo 'hidden'; } ?>><?php esc_html_e('Jika kosong, widget memakai kategori dengan slug buku.', 'mh-healthmag'); ?></div>
+            <div class="reza-book-category-search">
+                <label for="<?php echo esc_attr($categories_id); ?>"><?php esc_html_e('Cari kategori', 'mh-healthmag'); ?></label>
+                <input type="search" class="widefat" id="<?php echo esc_attr($categories_id); ?>"
+                    autocomplete="off" data-category-search aria-controls="<?php echo esc_attr($categories_id . '-options'); ?>">
+            </div>
+            <ul class="reza-book-category-options" id="<?php echo esc_attr($categories_id . '-options'); ?>">
+                <?php foreach ($categories as $category) :
+                    $id = $category->term_id;
+                    $label = $labels[$id];
+                    ?>
+                    <li data-category-option="<?php echo esc_attr($category->slug); ?>">
+                        <label>
+                            <input type="checkbox" data-category-choice data-remove-label="<?php echo esc_attr(sprintf(__('Hapus %s dari pilihan', 'mh-healthmag'), $label)); ?>"
+                                name="<?php echo esc_attr($this->get_field_name('categories')); ?>[]"
+                                value="<?php echo esc_attr($id); ?>" <?php checked(isset($selected[$id])); ?>>
+                            <span><?php echo esc_html($label); ?></span>
+                        </label>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+            <div class="description" role="status" data-category-no-results <?php if ($categories) { echo 'hidden'; } ?>><?php esc_html_e('Kategori tidak ditemukan.', 'mh-healthmag'); ?></div>
+            <p class="description"><?php esc_html_e('Centang kategori yang ingin ditampilkan. Subkategori turut disertakan.', 'mh-healthmag'); ?></p>
+        </fieldset>
         <p>
             <label for="<?php echo esc_attr($count_id); ?>"><?php esc_html_e('Jumlah buku', 'mh-healthmag'); ?></label>
             <input class="widefat" type="number" min="1" max="<?php echo esc_attr(self::MAX_POSTS); ?>" id="<?php echo esc_attr($count_id); ?>"
@@ -213,3 +245,16 @@ function reza_ervani_migrate_category_covers() {
     update_option($migration, 1, false);
 }
 add_action('wp_loaded', 'reza_ervani_migrate_category_covers', 25);
+
+
+function reza_ervani_enqueue_book_category_picker() {
+    $version = wp_get_theme()->get('Version');
+    wp_enqueue_style('reza-book-category-picker', get_theme_file_uri('/admin/book-category-picker.css'), array(), $version);
+    wp_enqueue_script('reza-book-category-picker', get_theme_file_uri('/js/book-category-picker.js'), array('jquery'), $version, true);
+}
+add_action('customize_controls_enqueue_scripts', 'reza_ervani_enqueue_book_category_picker');
+add_action('admin_enqueue_scripts', static function ($hook) {
+    if ($hook === 'widgets.php') {
+        reza_ervani_enqueue_book_category_picker();
+    }
+});
