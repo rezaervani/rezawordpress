@@ -1,0 +1,82 @@
+.reza-book-category-picker {
+    margin: 1em 0;
+    min-inline-size: 0;
+}
+
+.reza-book-category-picker legend {
+    padding: 0;
+    font-weight: 600;
+}
+
+.reza-book-category-search {
+    margin: .35em 0 .55em;
+}
+
+.reza-book-category-options {
+    box-sizing: border-box;
+    max-block-size: 12rem;
+    overflow: auto;
+    border: 1px solid #8c8f94;
+    border-radius: 4px;
+    margin: 0;
+    padding: .2rem .5rem;
+    background: #fff;
+}
+
+.reza-book-category-options li {
+    margin: 0;
+}
+
+.reza-book-category-options li + li {
+    border-block-start: 1px solid #f0f0f1;
+}
+
+.reza-book-category-options label {
+    display: flex;
+    align-items: baseline;
+    gap: .45rem;
+    padding: .32rem .1rem;
+    overflow-wrap: anywhere;
+}
+
+.reza-book-category-options input[type="checkbox"] {
+    flex: 0 0 auto;
+    margin: 0;
+}
+
+.reza-book-category-selected {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem;
+    margin-block: .35rem .45rem;
+}
+
+.reza-book-category-selected li {
+    min-inline-size: 0;
+    margin: 0;
+}
+
+.reza-book-category-selected button {
+    display: inline-flex;
+    align-items: baseline;
+    gap: .4em;
+    max-inline-size: 100%;
+    padding: .2em .48em;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    background: #f6f7f7;
+    color: #1d2327;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+.reza-book-category-selected button:hover {
+    border-color: #2271b1;
+    color: #135e96;
+}
+
+.reza-book-category-picker [hidden] {
+    display: none;
+}
