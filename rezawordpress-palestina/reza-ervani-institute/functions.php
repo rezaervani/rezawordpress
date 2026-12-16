@@ -8,6 +8,7 @@ require_once __DIR__ . '/includes/home-order.php';
 
 const REZA_ERVANI_HOME_SITE = 'palestina';
 require_once __DIR__ . '/includes/category-archive.php';
+require_once __DIR__ . '/includes/quick-edit-categories.php';
 require_once __DIR__ . '/includes/archive-explorer.php';
 require_once __DIR__ . '/includes/editorial-widgets.php';
 require_once __DIR__ . '/includes/palestina-topics-migration.php';

@@ -1,0 +1,68 @@
+.reza-quick-edit-categories {
+    margin-block: .35rem;
+}
+
+.reza-quick-edit-categories input[type="search"] {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0;
+}
+
+.reza-quick-edit-category-selection {
+    margin-block-end: .5rem;
+}
+
+.reza-quick-edit-category-selection p {
+    margin: 0 0 .25rem;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.reza-quick-edit-category-selection ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem;
+    margin: 0 0 .35rem;
+    max-block-size: 7rem;
+    overflow: auto;
+}
+
+.reza-quick-edit-category-selection li {
+    margin: 0;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.reza-quick-edit-category-selection button {
+    display: inline-flex;
+    align-items: baseline;
+    gap: .35em;
+    max-width: 100%;
+    padding: .15em .45em;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    background: #f6f7f7;
+    color: #1d2327;
+    font: inherit;
+    text-align: start;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+.reza-quick-edit-category-selection button:hover {
+    border-color: #2271b1;
+    color: #135e96;
+}
+
+.inline-edit-row .category-checklist.reza-category-filtered {
+    height: auto;
+    max-height: 12em;
+    overflow-y: auto;
+}
+
+.inline-edit-row .category-checklist[data-reza-category-search][hidden],
+.inline-edit-row .category-checklist[data-reza-category-search] li[hidden],
+.reza-quick-edit-category-selection[hidden],
+.reza-quick-edit-category-empty[hidden] {
+    display: none;
+}

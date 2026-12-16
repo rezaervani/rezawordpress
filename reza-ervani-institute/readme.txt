@@ -58,6 +58,9 @@ https://pixabay.com/de/skater-park-urban-stra%C3%9Fe-bande-1443435/
 Changelog
 ==================================
 
+= v2.1.3 =
+* Tambahkan pencarian kategori dan daftar pilihan di Quick Edit pada halaman Pos.
+
 = v2.1.2 =
 * Tambahkan pencarian, kotak centang, dan daftar kategori terpilih pada widget Koleksi Buku.
 
