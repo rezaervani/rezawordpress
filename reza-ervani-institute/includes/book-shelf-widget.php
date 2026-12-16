@@ -3,7 +3,6 @@
 class Reza_Ervani_Book_Shelf extends WP_Widget {
     const ID_BASE = 'reza_book_shelf';
     const HOME_AREA = 'home-books';
-    const MAX_POSTS = 12;
 
     public function __construct() {
         parent::__construct(self::ID_BASE, __('Koleksi Buku', 'mh-healthmag'), array(
@@ -17,7 +16,7 @@ class Reza_Ervani_Book_Shelf extends WP_Widget {
         return array(
             'title' => sanitize_text_field($instance['title'] ?? ''),
             'categories' => array_values(array_unique(array_filter(array_map('absint', (array) ($instance['categories'] ?? array()))))),
-            'postcount' => max(1, min(self::MAX_POSTS, (int) ($instance['postcount'] ?? 6))),
+            'postcount' => max(0, (int) ($instance['postcount'] ?? 0)),
         );
     }
 
@@ -81,8 +80,9 @@ class Reza_Ervani_Book_Shelf extends WP_Widget {
         </fieldset>
         <p>
             <label for="<?php echo esc_attr($count_id); ?>"><?php esc_html_e('Jumlah buku', 'mh-healthmag'); ?></label>
-            <input class="widefat" type="number" min="1" max="<?php echo esc_attr(self::MAX_POSTS); ?>" id="<?php echo esc_attr($count_id); ?>"
+            <input class="widefat" type="number" min="0" step="1" id="<?php echo esc_attr($count_id); ?>"
                 name="<?php echo esc_attr($this->get_field_name('postcount')); ?>" value="<?php echo esc_attr($settings['postcount']); ?>">
+            <span class="description"><?php esc_html_e('Isi 0 untuk menampilkan semua sampul.', 'mh-healthmag'); ?></span>
         </p>
         <?php
     }
@@ -127,7 +127,7 @@ class Reza_Ervani_Book_Shelf extends WP_Widget {
             }
 
             $books[] = array('title' => $term->name, 'url' => $url, 'cover' => $cover);
-            if (count($books) === $count) {
+            if ($count && count($books) === $count) {
                 break;
             }
         }
@@ -181,7 +181,7 @@ function reza_ervani_install_default_book_widget() {
         while (isset($instances[$number])) {
             $number++;
         }
-        $instances[$number] = array('title' => __('Buku', 'mh-healthmag'), 'postcount' => 6, 'initial_widget' => true);
+        $instances[$number] = array('title' => __('Buku', 'mh-healthmag'), 'postcount' => 0, 'initial_widget' => true);
         $instances['_multiwidget'] = 1;
         if (!update_option($option, $instances) && get_option($option) !== $instances) {
             return;
@@ -198,7 +198,10 @@ add_action('widgets_init', 'reza_ervani_install_default_book_widget', 96);
 
 add_action('wp_enqueue_scripts', static function () {
     if (is_active_widget(false, false, Reza_Ervani_Book_Shelf::ID_BASE, true) || is_customize_preview()) {
-        wp_enqueue_style('reza-book-shelf', get_theme_file_uri('/book-shelf.css'), array('reza-ervani-editorial'), wp_get_theme()->get('Version'));
+        $version = wp_get_theme()->get('Version');
+        $dependencies = is_customize_preview() ? array('customize-selective-refresh') : array();
+        wp_enqueue_style('reza-book-shelf', get_theme_file_uri('/book-shelf.css'), array('reza-ervani-editorial'), $version);
+        wp_enqueue_script('reza-book-shelf-carousel', get_theme_file_uri('/js/book-shelf-carousel.js'), $dependencies, $version, true);
     }
 });
 

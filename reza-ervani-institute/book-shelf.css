@@ -3,11 +3,72 @@
     border-block-start: 1px solid var(--reza-ink);
 }
 
+.reza-book-carousel {
+    position: relative;
+    min-inline-size: 0;
+}
+
 .reza-book-shelf-grid {
+    --reza-book-columns: 2;
+    --reza-book-gap: clamp(.7rem, 2vw, 1.5rem);
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.3rem clamp(.7rem, 2vw, 1.5rem);
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - (var(--reza-book-columns) - 1) * var(--reza-book-gap)) / var(--reza-book-columns));
+    gap: var(--reza-book-gap);
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: inline mandatory;
+    scrollbar-width: thin;
     list-style: none;
+    padding-block-end: .35rem;
+}
+
+.reza-book-shelf-grid > li {
+    min-inline-size: 0;
+    scroll-snap-align: start;
+}
+
+.reza-book-carousel-arrow {
+    position: absolute;
+    inset-block-start: 45%;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    min-inline-size: 44px;
+    min-block-size: 44px;
+    padding: 0 9px;
+    border: 1px solid #fff8;
+    border-radius: 50%;
+    background: #201e19e6;
+    color: #fff;
+    font: 600 1.9rem/1 system-ui, sans-serif;
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+
+.reza-book-carousel-prev {
+    inset-inline-start: .3rem;
+}
+
+.reza-book-carousel-next {
+    inset-inline-end: .3rem;
+}
+
+.reza-book-carousel:dir(rtl) .reza-book-carousel-arrow span {
+    transform: scaleX(-1);
+}
+
+.reza-book-carousel-arrow:hover {
+    background: var(--reza-green);
+}
+
+.reza-book-carousel-arrow[hidden] {
+    display: none;
+}
+
+.reza-book-carousel :focus-visible {
+    outline: 2px solid var(--reza-green);
+    outline-offset: -2px;
 }
 
 .reza-book-card {
@@ -48,12 +109,12 @@
 
 @media (min-width: 700px) {
     .reza-book-shelf-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        --reza-book-columns: 4;
     }
 }
 
 @media (min-width: 1120px) {
     .reza-book-shelf-grid {
-        grid-template-columns: repeat(6, minmax(0, 1fr));
+        --reza-book-columns: 6;
     }
 }
