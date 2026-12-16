@@ -28,6 +28,13 @@
                     '<a href="' . esc_url('https://github.com/rezaervani/rezawordpress') . '">Reza Ervani Institute Themes</a>'
                 );
                 ?>
+                <span>
+                    &middot;
+                    <?php
+                    /* translators: %s: active WordPress theme version. */
+                    printf(esc_html__('Versi tema %s', 'mh-healthmag'), esc_html(wp_get_theme()->get('Version')));
+                    ?>
+                </span>
             </p>
             <?php the_privacy_policy_link(); ?>
         </div>
