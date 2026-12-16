@@ -58,6 +58,9 @@ https://pixabay.com/de/skater-park-urban-stra%C3%9Fe-bande-1443435/
 Changelog
 ==================================
 
+= v2.1.5 =
+- Cegah iklan otomatis yang terlalu lebar menambah ruang kosong di sisi tangkapan layar penuh.
+
 = v2.1.4 =
 * Tampilkan sampul Buku dan Jurnal dalam satu deret dengan panah dan opsi semua sampul.
 
