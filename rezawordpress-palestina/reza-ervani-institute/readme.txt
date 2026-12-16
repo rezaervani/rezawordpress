@@ -58,6 +58,9 @@ https://pixabay.com/de/skater-park-urban-stra%C3%9Fe-bande-1443435/
 Changelog
 ==================================
 
+= v2.1.6 =
+* Tampilkan versi tema aktif pada footer situs dan arsip tanggal.
+
 = v2.1.5 =
 - Cegah iklan otomatis yang terlalu lebar menambah ruang kosong di sisi tangkapan layar penuh.
 
