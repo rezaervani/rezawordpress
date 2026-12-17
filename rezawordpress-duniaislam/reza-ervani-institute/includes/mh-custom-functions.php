@@ -168,7 +168,7 @@ add_action('mh_after_post_content', 'mh_magazine_lite_author_box');
 if (!function_exists('mh_magazine_lite_postnav')) {
 	function mh_magazine_lite_postnav() {
 		$mh_magazine_lite_options = mh_magazine_lite_theme_options();
-		if ($mh_magazine_lite_options['post_nav'] === 'enable') {
+		if ($mh_magazine_lite_options['post_nav'] === 'enable' && !reza_ervani_current_book_chapter()) {
 			global $post;
 			$parent_post = get_post($post->post_parent);
 			$attachment = is_attachment();

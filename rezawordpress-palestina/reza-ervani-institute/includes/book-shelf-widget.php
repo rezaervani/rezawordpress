@@ -120,9 +120,9 @@ class Reza_Ervani_Book_Shelf extends WP_Widget {
         ));
         $books = array();
         foreach ($terms as $term) {
-            $cover = absint(get_term_meta($term->term_id, REZA_ERVANI_BOOK_COVER_META, true));
+            $cover = reza_ervani_book_cover_id($term->term_id);
             $url = get_category_link($term);
-            if (!$url || !reza_ervani_book_cover_is_portrait($cover)) {
+            if (is_wp_error($url) || !$url || !$cover) {
                 continue;
             }
 

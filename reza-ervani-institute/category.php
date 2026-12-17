@@ -1,5 +1,11 @@
 <?php
 get_header();
+$book_cover = reza_ervani_book_landing_cover();
+if ($book_cover) {
+    get_template_part('template-parts/category', 'book', array('cover' => $book_cover));
+    get_footer();
+    return;
+}
 $category = get_queried_object();
 $ancestors = array_reverse(get_ancestors($category->term_id, 'category', 'taxonomy'));
 $children = reza_ervani_category_children($category->term_id);

@@ -1,0 +1,54 @@
+.reza-book-order-sections,
+.reza-book-order-chapters {
+    margin: .5rem 0;
+    padding: 0;
+    list-style: none;
+}
+
+.reza-book-order-sections {
+    max-height: 32rem;
+    overflow: auto;
+    max-width: 50rem;
+}
+
+.reza-book-order-sections > li {
+    margin: 0 0 .5rem;
+    padding: .35rem .5rem;
+    border: 1px solid #c3c4c7;
+    background: #fff;
+}
+
+.reza-book-order-chapters {
+    padding-inline-start: .75rem;
+    border-inline-start: 2px solid #dcdcde;
+}
+
+.reza-book-order-row {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 2rem;
+}
+
+.reza-book-order-handle {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.ui-sortable .reza-book-order-handle {
+    cursor: grab;
+}
+
+.reza-book-order-moves {
+    flex-shrink: 0;
+}
+
+.reza-book-order-moves .button {
+    min-width: 2rem;
+    padding-inline: .25rem;
+}
+
+.reza-book-order-sections .ui-sortable-placeholder {
+    visibility: visible !important;
+    background: #f0f6fc;
+}

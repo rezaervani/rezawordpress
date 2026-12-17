@@ -11,9 +11,14 @@ function reza_ervani_book_cover_is_portrait($attachment_id) {
     return $image && (int) $image[1] > 0 && (int) $image[2] > (int) $image[1];
 }
 
+function reza_ervani_book_cover_id($category_id) {
+    $cover = absint(get_term_meta($category_id, REZA_ERVANI_BOOK_COVER_META, true));
+    return $cover && reza_ervani_book_cover_is_portrait($cover) ? $cover : 0;
+}
+
 function reza_ervani_book_category_cover_field($term) {
     $cover = absint(get_term_meta($term->term_id, REZA_ERVANI_BOOK_COVER_META, true));
-    $image = $cover && reza_ervani_book_cover_is_portrait($cover)
+    $image = reza_ervani_book_cover_id($term->term_id)
         ? wp_get_attachment_image($cover, 'medium', false, array('style' => 'max-width:100%;height:auto;', 'alt' => ''))
         : '';
     ?>
@@ -22,7 +27,7 @@ function reza_ervani_book_category_cover_field($term) {
         <td>
             <?php wp_nonce_field('reza_save_book_cover', 'reza_book_cover_nonce'); ?>
             <div data-reza-book-cover>
-                <p class="description"><?php esc_html_e('Pilih sampul potret untuk kategori ini. Rasio 2:3, misalnya 600 × 900 piksel, cocok untuk segmen Buku.', 'mh-healthmag'); ?></p>
+                <p class="description"><?php esc_html_e('Pilih sampul potret untuk kategori ini. Rasio 2:3, misalnya 600 × 900 piksel, cocok untuk halaman buku dan segmen Buku.', 'mh-healthmag'); ?></p>
                 <input name="reza_book_cover_id" type="hidden" value="<?php echo esc_attr($cover); ?>">
                 <div aria-live="polite" data-reza-cover-preview><?php echo $image; ?></div>
                 <p>
