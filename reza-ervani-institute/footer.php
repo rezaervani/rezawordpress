@@ -2,14 +2,14 @@
 <div class="reza-site-footer">
     <div class="reza-footer-masthead">
         <a class="reza-footer-brand" href="<?php echo esc_url(home_url('/')); ?>"><?php bloginfo('name'); ?></a>
-        <a class="reza-footer-top" href="#mh-mobile">
+        <a class="reza-footer-top" href="#reza-page-top">
             <?php esc_html_e('Kembali ke atas', 'mh-healthmag'); ?> <span aria-hidden="true">↑</span>
         </a>
     </div>
     <?php mh_magazine_lite_footer_widgets(); ?>
-    <div class="mh-copyright-wrap">
+    <div class="reza-copyright-wrap">
         <div class="reza-footer-credits">
-            <p class="mh-copyright">
+            <p class="reza-copyright">
                 <?php
                 printf(
                     esc_html__('Copyright &copy; %1$s | WordPress Theme by %2$s', 'mh-magazine-lite'),

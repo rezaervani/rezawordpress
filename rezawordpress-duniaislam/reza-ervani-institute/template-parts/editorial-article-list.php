@@ -15,7 +15,7 @@
             </a>
             <div>
                 <h3 class="reza-article-list-title"><a href="<?php echo esc_url(get_permalink()); ?>"><?php echo esc_html(reza_ervani_editorial_title(get_post())); ?></a></h3>
-                <div class="mh-meta reza-article-list-meta"><?php mh_magazine_lite_loop_meta(); ?></div>
+                <div class="reza-meta reza-article-list-meta"><?php mh_magazine_lite_loop_meta(); ?></div>
                 <?php if ($args['featured']) : ?>
                     <div class="reza-article-list-excerpt"><?php the_excerpt(); ?></div>
                 <?php endif; ?>

@@ -8,7 +8,7 @@
                     <?php the_title('<h1 class="entry-title">', '</h1>'); ?>
                     <?php mh_post_header(); ?>
                 </header>
-                <div class="entry-content mh-clearfix reza-article-content">
+                <div class="entry-content reza-clearfix reza-article-content">
                     <?php if (!post_password_required() && has_post_thumbnail() && absint(get_query_var('page')) < 2) : ?>
                         <figure class="reza-article-hero">
                             <?php the_post_thumbnail('large'); ?>
@@ -25,7 +25,7 @@
                         <?php endforeach; ?>
                     <?php endif; ?>
                 </div>
-                <?php the_tags('<div class="entry-tags mh-clearfix"><i class="fa fa-tag"></i><ul><li>', '</li><li>', '</li></ul></div>'); ?>
+                <?php the_tags('<div class="entry-tags reza-clearfix"><i class="fa fa-tag"></i><ul><li>', '</li><li>', '</li></ul></div>'); ?>
             </article>
         </div>
         <?php get_template_part('template-parts/article', 'advertisement', array('area' => 'posts-2')); ?>

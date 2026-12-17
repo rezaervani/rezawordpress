@@ -42,7 +42,7 @@ $children = $protected ? '' : wp_list_pages(array(
         </figure>
     <?php endif; ?>
 
-    <div class="entry-content reza-page-content reza-article-content mh-clearfix">
+    <div class="entry-content reza-page-content reza-article-content reza-clearfix">
         <?php the_content(); ?>
     </div>
 

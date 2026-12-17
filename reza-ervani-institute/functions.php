@@ -51,7 +51,7 @@ add_action('after_switch_theme', 'reza_ervani_migrate_theme_mods', 5, 2);
 
 function mh_healthmag_fonts() {
 	wp_dequeue_style('mh-google-fonts');
-	wp_enqueue_style('mh-healthmag-fonts', 'https://fonts.googleapis.com/css?family=Josefin+Sans:400,700|Muli:400,400i,700,700i', array(), null);
+	wp_enqueue_style('reza-ervani-fonts', 'https://fonts.googleapis.com/css?family=Josefin+Sans:400,700|Muli:400,400i,700,700i', array(), null);
 }
 add_action('wp_enqueue_scripts', 'mh_healthmag_fonts', 11);
 
@@ -60,14 +60,14 @@ add_action('wp_enqueue_scripts', 'mh_healthmag_fonts', 11);
 function mh_healthmag_styles() {
 	global $mh_healthmag_version;
     $legacy_parent = get_template() === 'mh-magazine-lite';
-    $base_css = $legacy_parent ? '/style.css' : '/magazine.css';
-    wp_enqueue_style('mh-magazine-lite', get_template_directory_uri() . $base_css, array(), $mh_healthmag_version);
-    wp_enqueue_style('mh-healthmag', get_stylesheet_uri(), array('mh-magazine-lite'), $mh_healthmag_version);
+    $base_css = $legacy_parent ? '/style.css' : '/layout.css';
+    wp_enqueue_style('reza-ervani-layout', get_template_directory_uri() . $base_css, array(), $mh_healthmag_version);
+    wp_enqueue_style('reza-ervani-style', get_stylesheet_uri(), array('reza-ervani-layout'), $mh_healthmag_version);
     $editorial_masthead = reza_ervani_uses_editorial_masthead();
     $editorial_page = reza_ervani_uses_editorial_page();
     $rubric_widgets = is_active_widget(false, false, Reza_Ervani_Palestina_Topics::ID_BASE, true)
         || is_active_widget(false, false, Reza_Ervani_Duniaislam_Topics::ID_BASE, true);
-    wp_enqueue_style('reza-ervani-editorial', get_stylesheet_directory_uri() . '/editorial.css', array('mh-healthmag'), $mh_healthmag_version);
+    wp_enqueue_style('reza-ervani-editorial', get_stylesheet_directory_uri() . '/editorial.css', array('reza-ervani-style'), $mh_healthmag_version);
     if ($editorial_masthead) {
         wp_enqueue_script('reza-ervani-editorial', get_stylesheet_directory_uri() . '/js/editorial.js', array(), $mh_healthmag_version, true);
     }
@@ -92,8 +92,8 @@ function mh_healthmag_styles() {
         }
     }
     if (is_rtl()) {
-        $base_rtl_css = $legacy_parent ? '/rtl.css' : '/magazine-rtl.css';
-        wp_enqueue_style('mh-magazine-lite-rtl', get_template_directory_uri() . $base_rtl_css, array('mh-healthmag'), $mh_healthmag_version);
+        $base_rtl_css = $legacy_parent ? '/rtl.css' : '/layout-rtl.css';
+        wp_enqueue_style('reza-ervani-layout-rtl', get_template_directory_uri() . $base_rtl_css, array('reza-ervani-style'), $mh_healthmag_version);
 	}
 }
 add_action('wp_enqueue_scripts', 'mh_healthmag_styles');
@@ -122,16 +122,16 @@ if (!function_exists('mh_magazine_lite_loop_layout')) {
 		$max_posts = $wp_query->post_count;
 		while (have_posts()) : the_post();
 			if ($counter === 1) {
-				echo '<div class="mh-row mh-posts-grid mh-clearfix">' . "\n";
+				echo '<div class="reza-row reza-posts-grid reza-clearfix">' . "\n";
 			}
 			if ($counter >= 1) {
-				echo '<div class="mh-col-1-2 mh-posts-grid-col mh-clearfix">' . "\n";
+				echo '<div class="reza-col-1-2 reza-posts-grid-col reza-clearfix">' . "\n";
 					get_template_part('content', 'grid');
 				echo '</div>' . "\n";
 			}
 			if ($counter % 2 === 0 && $counter != $max_posts) {
 				echo '</div>' . "\n";
-				echo '<div class="mh-row mh-posts-grid mh-posts-grid-more mh-clearfix">' . "\n";
+				echo '<div class="reza-row reza-posts-grid reza-posts-grid-more reza-clearfix">' . "\n";
 			}
 			if ($counter >= 1 && $counter === $max_posts) {
 				echo '</div>' . "\n";

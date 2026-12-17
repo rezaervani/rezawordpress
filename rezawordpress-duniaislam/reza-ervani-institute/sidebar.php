@@ -1,10 +1,10 @@
-<aside class="mh-widget-col-1 mh-sidebar" itemscope="itemscope" itemtype="https://schema.org/WPSideBar"><?php
+<aside class="reza-widget-col-1 reza-sidebar" itemscope="itemscope" itemtype="https://schema.org/WPSideBar"><?php
 	if (is_active_sidebar('sidebar')) {
 		dynamic_sidebar('sidebar');
 	} else { ?>
-		<div class="mh-widget mh-sidebar-empty">
-			<h4 class="mh-widget-title">
-				<span class="mh-widget-title-inner">
+		<div class="reza-widget reza-sidebar-empty">
+			<h4 class="reza-widget-title">
+				<span class="reza-widget-title-inner">
 					<?php esc_html_e('Sidebar', 'mh-magazine-lite') ?>
 				</span>
 			</h4>

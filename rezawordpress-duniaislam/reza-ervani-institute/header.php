@@ -9,7 +9,7 @@
 <?php endif; ?>
 <?php wp_head(); ?>
 </head>
-<body id="mh-mobile" <?php body_class('reza-editorial'); ?> itemscope="itemscope" itemtype="https://schema.org/WebPage">
+<body id="reza-page-top" <?php body_class('reza-editorial'); ?> itemscope="itemscope" itemtype="https://schema.org/WebPage">
 <?php wp_body_open(); ?>
 <?php mh_before_header();
 if (reza_ervani_uses_editorial_masthead()) {

@@ -38,9 +38,9 @@ if (!$categories) {
                 continue;
             }
             ?>
-            <section class="mh-widget reza-home-category">
-                <h3 class="mh-widget-title">
-                    <span class="mh-widget-title-inner">
+            <section class="reza-widget reza-home-category">
+                <h3 class="reza-widget-title">
+                    <span class="reza-widget-title-inner">
                         <a href="<?php echo esc_url($archive_url); ?>"><?php echo esc_html($category->name); ?></a>
                     </span>
                 </h3>

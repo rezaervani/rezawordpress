@@ -32,7 +32,7 @@ function reza_ervani_editorial_category_widget_rows() {
 
 function reza_ervani_register_editorial_sidebars() {
     $widget_markup = array(
-        'before_widget' => '<div id="%1$s" class="mh-widget %2$s">',
+        'before_widget' => '<div id="%1$s" class="reza-widget %2$s">',
         'after_widget' => '</div>',
     );
 
@@ -44,7 +44,7 @@ function reza_ervani_register_editorial_sidebars() {
             'id' => $id,
             'name' => $name,
             'description' => __('Tambahkan widget Iklan Cerdas atau HTML Khusus.', 'mh-healthmag'),
-            'before_title' => '<h3 class="mh-widget-title">',
+            'before_title' => '<h3 class="reza-widget-title">',
             'after_title' => '</h3>',
         ) + $widget_markup);
     }
@@ -57,7 +57,7 @@ function reza_ervani_register_editorial_sidebars() {
             'name' => sprintf(__('Iklan Tengah Artikel %d', 'mh-healthmag'), ++$slot_number),
             /* translators: %d: minimum article word count. */
             'description' => sprintf(__('Tambahkan satu unit iklan responsif melalui widget HTML Khusus. Slot dapat tampil mulai dari %d kata jika ada jeda paragraf yang cukup.', 'mh-healthmag'), $minimum_words),
-            'before_title' => '<h4 class="mh-widget-title"><span class="mh-widget-title-inner">',
+            'before_title' => '<h4 class="reza-widget-title"><span class="reza-widget-title-inner">',
             'after_title' => '</span></h4>',
         ) + $widget_markup);
     }
@@ -66,7 +66,7 @@ function reza_ervani_register_editorial_sidebars() {
         'id' => Reza_Ervani_Spotlight::HOME_AREA,
         'name' => __('Beranda – Sorotan Utama', 'mh-healthmag'),
         'description' => __('Atur widget Sorotan Utama di bagian atas beranda.', 'mh-healthmag'),
-        'before_title' => '<h2 class="mh-widget-title">',
+        'before_title' => '<h2 class="reza-widget-title">',
         'after_title' => '</h2>',
     ) + $widget_markup);
 
@@ -87,7 +87,7 @@ function reza_ervani_register_editorial_sidebars() {
         'id' => 'home-network-ad',
         'name' => __('Beranda – Iklan setelah Kisi Kategori', 'mh-healthmag'),
         'description' => __('Tambahkan unit iklan melalui widget HTML Khusus untuk tampil di antara Kisi Kategori dan Jaringan Situs.', 'mh-healthmag'),
-        'before_title' => '<h3 class="mh-widget-title"><span class="mh-widget-title-inner">',
+        'before_title' => '<h3 class="reza-widget-title"><span class="reza-widget-title-inner">',
         'after_title' => '</span></h3>',
     ) + $widget_markup);
 
@@ -95,7 +95,7 @@ function reza_ervani_register_editorial_sidebars() {
         'id' => Reza_Ervani_Category_Grid::HOME_AREA,
         'name' => __('Beranda – Kisi Kategori', 'mh-healthmag'),
         'description' => __('Tambahkan dan urutkan widget Kisi Kategori untuk ditampilkan sebelum deretan seri di beranda.', 'mh-healthmag'),
-        'before_title' => '<h2 class="mh-widget-title">',
+        'before_title' => '<h2 class="reza-widget-title">',
         'after_title' => '</h2>',
     ) + $widget_markup);
 
@@ -103,7 +103,7 @@ function reza_ervani_register_editorial_sidebars() {
         'id' => Reza_Ervani_Posting_Ads::HOME_AREA,
         'name' => __('Beranda – Posting dan Iklan', 'mh-healthmag'),
         'description' => __('Tambahkan dan urutkan widget Posting dan Iklan untuk ditampilkan sebelum galeri video.', 'mh-healthmag'),
-        'before_title' => '<h3 class="mh-widget-title"><span class="mh-widget-title-inner">',
+        'before_title' => '<h3 class="reza-widget-title"><span class="reza-widget-title-inner">',
         'after_title' => '</span></h3>',
     ) + $widget_markup);
 
@@ -115,7 +115,7 @@ function reza_ervani_register_editorial_sidebars() {
             'id' => $id,
             'name' => $name,
             'description' => __('Tambahkan widget rubrik kategori untuk ditampilkan di beranda.', 'mh-healthmag'),
-            'before_title' => '<h2 class="mh-widget-title">',
+            'before_title' => '<h2 class="reza-widget-title">',
             'after_title' => '</h2>',
         ) + $widget_markup);
     }
@@ -140,7 +140,7 @@ function reza_ervani_register_editorial_sidebars() {
         'id' => 'home-video-gallery',
         'name' => __('Video Gallery Beranda', 'mh-healthmag'),
         'description' => __('Area lebar penuh di bawah koleksi untuk widget Galeri Video – Reza Ervani Institute.', 'mh-healthmag'),
-        'before_title' => '<h2 class="mh-widget-title"><span class="mh-widget-title-inner">',
+        'before_title' => '<h2 class="reza-widget-title"><span class="reza-widget-title-inner">',
         'after_title' => '</span></h2>',
     ) + $widget_markup);
 
@@ -159,7 +159,7 @@ function reza_ervani_register_editorial_sidebars() {
             'id' => $id,
             'name' => $row['name'],
         'description' => __('Susun widget Daftar Artikel untuk memilih kategori, judul, dan jumlah artikel di deretan bawah galeri video.', 'mh-healthmag'),
-            'before_title' => '<h2 class="mh-widget-title">',
+            'before_title' => '<h2 class="reza-widget-title">',
             'after_title' => '</h2>',
         ) + $widget_markup);
     }

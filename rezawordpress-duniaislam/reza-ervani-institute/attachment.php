@@ -19,7 +19,7 @@
                     <?php endif; ?>
                     <h1 class="entry-title"><?php echo esc_html(reza_ervani_editorial_title(get_post())); ?></h1>
                 </header>
-                <div class="entry-content mh-clearfix reza-article-content">
+                <div class="entry-content reza-clearfix reza-article-content">
                     <?php if ($protected) : ?>
                         <?php echo get_the_password_form(post_password_required() ? get_post() : $parent); ?>
                     <?php else : ?>

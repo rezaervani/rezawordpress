@@ -53,9 +53,9 @@ $excerpt = function_exists('pms_is_post_restricted') && pms_is_post_restricted($
     </div>
     <?php if ($args['ad_html'] !== '') : ?>
         <aside class="reza-editorial-collection-ad" aria-label="<?php echo esc_attr(sprintf(__('Iklan %s', 'mh-healthmag'), $args['title'])); ?>">
-            <div class="mh-widget">
+            <div class="reza-widget">
                 <?php if ($args['ad_title'] !== '') : ?>
-                    <h3 class="mh-widget-title"><span class="mh-widget-title-inner"><?php echo esc_html($args['ad_title']); ?></span></h3>
+                    <h3 class="reza-widget-title"><span class="reza-widget-title-inner"><?php echo esc_html($args['ad_title']); ?></span></h3>
                 <?php endif; ?>
                 <div class="textwidget custom-html-widget"><?php echo $args['ad_html']; ?></div>
             </div>
