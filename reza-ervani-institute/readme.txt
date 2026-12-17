@@ -58,6 +58,9 @@ https://pixabay.com/de/skater-park-urban-stra%C3%9Fe-bande-1443435/
 Changelog
 ==================================
 
+= v2.1.8 =
+* Tambahkan halaman buku, daftar isi, urutan bab, dan navigasi bab pada kategori bersampul.
+
 = v2.1.7 =
 * Gunakan nama Reza untuk aset, ID, kelas HTML, dan tampilan thumbnail tema.
 

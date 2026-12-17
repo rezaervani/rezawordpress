@@ -56,7 +56,7 @@ function reza_ervani_archive_explorer_calendar($category_id = 0) {
 }
 
 function reza_ervani_archive_explorer_assets() {
-    if (!is_category() && !reza_ervani_archive_explorer_on_home()) {
+    if (reza_ervani_book_landing_cover() || (!is_category() && !reza_ervani_archive_explorer_on_home())) {
         return;
     }
 

@@ -1,9 +1,13 @@
 <main id="main-content" class="reza-editorial-wrap reza-article-layout" itemprop="mainContentOfPage">
+    <?php $book_chapter = reza_ervani_current_book_chapter(); ?>
     <?php while (have_posts()) : the_post(); ?>
         <?php get_template_part('template-parts/article', 'advertisement', array('area' => 'posts-1')); ?>
         <div class="reza-article-reading">
             <?php mh_before_post_content(); ?>
             <article id="post-<?php the_ID(); ?>" <?php post_class('reza-article'); ?>>
+                <?php if ($book_chapter) : ?>
+                    <?php get_template_part('template-parts/article', 'book-navigation', array('chapter' => $book_chapter, 'position' => 'header')); ?>
+                <?php endif; ?>
                 <header class="entry-header reza-article-header">
                     <?php the_title('<h1 class="entry-title">', '</h1>'); ?>
                     <?php mh_post_header(); ?>
@@ -26,6 +30,9 @@
                     <?php endif; ?>
                 </div>
                 <?php the_tags('<div class="entry-tags reza-clearfix"><i class="fa fa-tag"></i><ul><li>', '</li><li>', '</li></ul></div>'); ?>
+                <?php if ($book_chapter) : ?>
+                    <?php get_template_part('template-parts/article', 'book-navigation', array('chapter' => $book_chapter, 'position' => 'footer')); ?>
+                <?php endif; ?>
             </article>
         </div>
         <?php get_template_part('template-parts/article', 'advertisement', array('area' => 'posts-2')); ?>

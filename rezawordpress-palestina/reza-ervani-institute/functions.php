@@ -68,7 +68,7 @@ function mh_healthmag_styles() {
     if ($editorial_masthead || $rubric_widgets) {
         wp_enqueue_style('reza-ervani-category', get_stylesheet_directory_uri() . '/category.css', array('reza-ervani-editorial'), $mh_healthmag_version);
     }
-    if (is_category()) {
+    if (is_category() && !reza_ervani_book_landing_cover()) {
         wp_enqueue_style('reza-category-front', get_theme_file_uri('/category-front.css'), array('reza-ervani-category'), $mh_healthmag_version);
         if (!is_paged() && !reza_ervani_category_period()) {
             wp_enqueue_script('reza-category-slider', get_theme_file_uri('/js/category-slider.js'), array(), $mh_healthmag_version, true);
