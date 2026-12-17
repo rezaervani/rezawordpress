@@ -231,7 +231,7 @@ function reza_ervani_copy_legacy_posting_ads($widget_ids, $html_widgets) {
     $html = array();
     foreach ($ads as $ad) {
         $title = $ad['title'] ?? '';
-        $html[] = ($title !== '' ? '<h3 class="mh-widget-title">' . esc_html($title) . '</h3>' : '') . $ad['content'];
+        $html[] = ($title !== '' ? '<h3 class="reza-widget-title">' . esc_html($title) . '</h3>' : '') . $ad['content'];
     }
 
     return array('ad_title' => '', 'ad_html' => implode("\n\n", $html));

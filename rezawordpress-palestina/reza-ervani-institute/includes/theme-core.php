@@ -71,6 +71,20 @@ if (!function_exists('mh_magazine_lite_image_sizes')) {
 }
 add_action('after_setup_theme', 'mh_magazine_lite_image_sizes');
 
+/***** Render Reza image classes using the existing thumbnail sizes *****/
+
+function reza_ervani_image_size_classes($class) {
+    return preg_replace('/(?<!\S)(attachment|size)-mh-magazine-lite-(slider|content|large|medium|small)(?!\S)/', '$1-reza-$2', $class);
+}
+add_filter('get_image_tag_class', 'reza_ervani_image_size_classes');
+
+add_filter('wp_get_attachment_image_attributes', static function ($attributes) {
+    if (isset($attributes['class'])) {
+        $attributes['class'] = reza_ervani_image_size_classes($attributes['class']);
+    }
+    return $attributes;
+});
+
 /***** Set Content Width *****/
 
 if (!function_exists('mh_magazine_lite_content_width')) {
@@ -89,9 +103,9 @@ if (!function_exists('mh_magazine_lite_scripts')) {
     function mh_magazine_lite_scripts() {
         global $mh_magazine_lite_version;
         $minified = defined('SCRIPT_DEBUG') && SCRIPT_DEBUG ? '' : '.min';
-        wp_enqueue_style('mh-font-awesome', get_template_directory_uri() . '/includes/font-awesome' . $minified . '.css', array(), null);
-        wp_enqueue_script('mh-scripts', get_template_directory_uri() . '/js/scripts.js', array('jquery'), $mh_magazine_lite_version);
-        wp_localize_script('mh-scripts', 'mh_magazine', [
+        wp_enqueue_style('reza-ervani-icons', get_template_directory_uri() . '/includes/font-awesome' . $minified . '.css', array(), null);
+        wp_enqueue_script('reza-ervani-site', get_template_directory_uri() . '/js/scripts.js', array('jquery'), $mh_magazine_lite_version);
+        wp_localize_script('reza-ervani-site', 'rezaTheme', [
             'text' => [
                 'toggle_menu' => __('Toggle Menu', 'mh-magazine-lite')
             ]
@@ -111,117 +125,117 @@ if (!function_exists('mh_magazine_lite_widgets_init')) {
             'name'          => esc_html__('Sidebar', 'mh-magazine-lite'),
             'id'            => 'sidebar',
             'description'   => esc_html__('Widget area (sidebar left/right) on single posts, pages and archives.', 'mh-magazine-lite'),
-            'before_widget' => '<div id="%1$s" class="mh-widget %2$s">',
+            'before_widget' => '<div id="%1$s" class="reza-widget %2$s">',
             'after_widget'  => '</div>',
-            'before_title'  => '<h4 class="mh-widget-title"><span class="mh-widget-title-inner">',
+            'before_title'  => '<h4 class="reza-widget-title"><span class="reza-widget-title-inner">',
             'after_title'   => '</span></h4>'
         ));
         register_sidebar(array(
             'name'          => __('Beranda – Widget Lebar Penuh', 'mh-healthmag'),
             'id'            => 'home-1',
             'description'   => esc_html__('Widget area on homepage.', 'mh-magazine-lite'),
-            'before_widget' => '<div id="%1$s" class="mh-widget mh-home-1 mh-home-wide %2$s">',
+            'before_widget' => '<div id="%1$s" class="reza-widget reza-home-1 reza-home-wide %2$s">',
             'after_widget'  => '</div>',
-            'before_title'  => '<h4 class="mh-widget-title"><span class="mh-widget-title-inner">',
+            'before_title'  => '<h4 class="reza-widget-title"><span class="reza-widget-title-inner">',
             'after_title'   => '</span></h4>'
         ));
         register_sidebar(array(
             'name'          => sprintf(esc_html_x('Home %d - 2/3 Width', 'widget area name', 'mh-magazine-lite'), 2),
             'id'            => 'home-2',
             'description'   => esc_html__('Widget area on homepage.', 'mh-magazine-lite'),
-            'before_widget' => '<div id="%1$s" class="mh-widget mh-home-2 mh-widget-col-2 %2$s">',
+            'before_widget' => '<div id="%1$s" class="reza-widget reza-home-2 reza-widget-col-2 %2$s">',
             'after_widget'  => '</div>',
-            'before_title'  => '<h4 class="mh-widget-title"><span class="mh-widget-title-inner">',
+            'before_title'  => '<h4 class="reza-widget-title"><span class="reza-widget-title-inner">',
             'after_title'   => '</span></h4>'
         ));
         register_sidebar(array(
             'name'          => sprintf(esc_html_x('Home %d - 1/3 Width', 'widget area name', 'mh-magazine-lite'), 3),
             'id'            => 'home-3',
             'description'   => esc_html__('Widget area on homepage.', 'mh-magazine-lite'),
-            'before_widget' => '<div id="%1$s" class="mh-widget mh-home-3 %2$s">',
+            'before_widget' => '<div id="%1$s" class="reza-widget reza-home-3 %2$s">',
             'after_widget'  => '</div>',
-            'before_title'  => '<h4 class="mh-widget-title"><span class="mh-widget-title-inner">',
+            'before_title'  => '<h4 class="reza-widget-title"><span class="reza-widget-title-inner">',
             'after_title'   => '</span></h4>'
         ));
         register_sidebar(array(
             'name'          => sprintf(esc_html_x('Home %d - 1/3 Width', 'widget area name', 'mh-magazine-lite'), 4),
             'id'            => 'home-4',
             'description'   => esc_html__('Widget area on homepage.', 'mh-magazine-lite'),
-            'before_widget' => '<div id="%1$s" class="mh-widget mh-home-4 %2$s">',
+            'before_widget' => '<div id="%1$s" class="reza-widget reza-home-4 %2$s">',
             'after_widget'  => '</div>',
-            'before_title'  => '<h4 class="mh-widget-title"><span class="mh-widget-title-inner">',
+            'before_title'  => '<h4 class="reza-widget-title"><span class="reza-widget-title-inner">',
             'after_title'   => '</span></h4>'
         ));
         register_sidebar(array(
             'name'          => __('Beranda – Daftar Artikel Utama', 'mh-healthmag'),
             'id'            => 'home-5',
             'description'   => esc_html__('Widget area on homepage.', 'mh-magazine-lite'),
-            'before_widget' => '<div id="%1$s" class="mh-widget mh-home-5 mh-widget-col-2 %2$s">',
+            'before_widget' => '<div id="%1$s" class="reza-widget reza-home-5 reza-widget-col-2 %2$s">',
             'after_widget'  => '</div>',
-            'before_title'  => '<h4 class="mh-widget-title"><span class="mh-widget-title-inner">',
+            'before_title'  => '<h4 class="reza-widget-title"><span class="reza-widget-title-inner">',
             'after_title'   => '</span></h4>'
         ));
         register_sidebar(array(
             'name'          => sprintf(esc_html_x('Home %d - 1/3 Width', 'widget area name', 'mh-magazine-lite'), 6),
             'id'            => 'home-6',
             'description'   => esc_html__('Widget area on homepage.', 'mh-magazine-lite'),
-            'before_widget' => '<div id="%1$s" class="mh-widget mh-home-6 %2$s">',
+            'before_widget' => '<div id="%1$s" class="reza-widget reza-home-6 %2$s">',
             'after_widget'  => '</div>',
-            'before_title'  => '<h4 class="mh-widget-title"><span class="mh-widget-title-inner">',
+            'before_title'  => '<h4 class="reza-widget-title"><span class="reza-widget-title-inner">',
             'after_title'   => '</span></h4>'
         ));
         register_sidebar(array(
             'name'          => sprintf(esc_html_x('Posts %d - Advertisement', 'widget area name', 'mh-magazine-lite'), 1),
             'id'            => 'posts-1',
             'description'   => esc_html__('Widget area above single post content.', 'mh-magazine-lite'),
-            'before_widget' => '<div id="%1$s" class="mh-widget mh-posts-1 %2$s">',
+            'before_widget' => '<div id="%1$s" class="reza-widget reza-posts-1 %2$s">',
             'after_widget'  => '</div>',
-            'before_title'  => '<h4 class="mh-widget-title"><span class="mh-widget-title-inner">',
+            'before_title'  => '<h4 class="reza-widget-title"><span class="reza-widget-title-inner">',
             'after_title'   => '</span></h4>'
         ));
         register_sidebar(array(
             'name'          => sprintf(esc_html_x('Posts %d - Advertisement', 'widget area name', 'mh-magazine-lite'), 2),
             'id'            => 'posts-2',
             'description'   => esc_html__('Widget area below single post content.', 'mh-magazine-lite'),
-            'before_widget' => '<div id="%1$s" class="mh-widget mh-posts-2 %2$s">',
+            'before_widget' => '<div id="%1$s" class="reza-widget reza-posts-2 %2$s">',
             'after_widget'  => '</div>',
-            'before_title'  => '<h4 class="mh-widget-title"><span class="mh-widget-title-inner">',
+            'before_title'  => '<h4 class="reza-widget-title"><span class="reza-widget-title-inner">',
             'after_title'   => '</span></h4>'
         ));
         register_sidebar(array(
             'name'          => sprintf(esc_html_x('Footer %d - 1/4 Width', 'widget area name', 'mh-magazine-lite'), 1),
             'id'            => 'footer-1',
             'description'   => esc_html__('Widget area in footer.', 'mh-magazine-lite'),
-            'before_widget' => '<div id="%1$s" class="mh-footer-widget %2$s">',
+            'before_widget' => '<div id="%1$s" class="reza-footer-widget %2$s">',
             'after_widget'  => '</div>',
-            'before_title'  => '<h6 class="mh-widget-title mh-footer-widget-title"><span class="mh-widget-title-inner mh-footer-widget-title-inner">',
+            'before_title'  => '<h6 class="reza-widget-title reza-footer-widget-title"><span class="reza-widget-title-inner reza-footer-widget-title-inner">',
             'after_title'   => '</span></h6>'
         ));
         register_sidebar(array(
             'name'          => sprintf(esc_html_x('Footer %d - 1/4 Width', 'widget area name', 'mh-magazine-lite'), 2),
             'id'            => 'footer-2',
             'description'   => esc_html__('Widget area in footer.', 'mh-magazine-lite'),
-            'before_widget' => '<div id="%1$s" class="mh-footer-widget %2$s">',
+            'before_widget' => '<div id="%1$s" class="reza-footer-widget %2$s">',
             'after_widget'  => '</div>',
-            'before_title'  => '<h6 class="mh-widget-title mh-footer-widget-title"><span class="mh-widget-title-inner mh-footer-widget-title-inner">',
+            'before_title'  => '<h6 class="reza-widget-title reza-footer-widget-title"><span class="reza-widget-title-inner reza-footer-widget-title-inner">',
             'after_title'   => '</span></h6>'
         ));
         register_sidebar(array(
             'name'          => sprintf(esc_html_x('Footer %d - 1/4 Width', 'widget area name', 'mh-magazine-lite'), 3),
             'id'            => 'footer-3',
             'description'   => esc_html__('Widget area in footer.', 'mh-magazine-lite'),
-            'before_widget' => '<div id="%1$s" class="mh-footer-widget %2$s">',
+            'before_widget' => '<div id="%1$s" class="reza-footer-widget %2$s">',
             'after_widget'  => '</div>',
-            'before_title'  => '<h6 class="mh-widget-title mh-footer-widget-title"><span class="mh-widget-title-inner mh-footer-widget-title-inner">',
+            'before_title'  => '<h6 class="reza-widget-title reza-footer-widget-title"><span class="reza-widget-title-inner reza-footer-widget-title-inner">',
             'after_title'   => '</span></h6>'
         ));
         register_sidebar(array(
             'name'          => sprintf(esc_html_x('Footer %d - 1/4 Width', 'widget area name', 'mh-magazine-lite'), 4),
             'id'            => 'footer-4',
             'description'   => esc_html__('Widget area in footer.', 'mh-magazine-lite'),
-            'before_widget' => '<div id="%1$s" class="mh-footer-widget %2$s">',
+            'before_widget' => '<div id="%1$s" class="reza-footer-widget %2$s">',
             'after_widget'  => '</div>',
-            'before_title'  => '<h6 class="mh-widget-title mh-footer-widget-title"><span class="mh-widget-title-inner mh-footer-widget-title-inner">',
+            'before_title'  => '<h6 class="reza-widget-title reza-footer-widget-title"><span class="reza-widget-title-inner reza-footer-widget-title-inner">',
             'after_title'   => '</span></h6>'
         ));
     }

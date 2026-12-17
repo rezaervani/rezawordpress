@@ -12,7 +12,7 @@ body.reza-editorial {
     font-family: var(--reza-sans);
 }
 
-.reza-editorial .mh-container-outer {
+.reza-editorial .reza-container-outer {
     width: 100%;
     max-width: none;
     margin: 0;
@@ -1034,7 +1034,7 @@ body.reza-editorial {
     text-transform: uppercase;
 }
 
-.reza-editorial-ad .mh-widget:last-child {
+.reza-editorial-ad .reza-widget:last-child {
     margin-block-end: 0;
 }
 
@@ -1080,22 +1080,22 @@ body:not(.reza-editorial) :is(.reza-spotlight-widget, .reza-posting-ads-widget, 
     overflow-wrap: anywhere;
 }
 
-.reza-editorial-collection-ad .mh-widget-title,
-.reza-editorial-video-gallery .mh-widget-title {
+.reza-editorial-collection-ad .reza-widget-title,
+.reza-editorial-video-gallery .reza-widget-title {
     color: var(--reza-green);
     font: 700 .86rem/1.4 var(--reza-sans);
     letter-spacing: .06em;
     border: 0;
 }
 
-.reza-editorial-collection-ad .mh-widget-title-inner,
-.reza-editorial-video-gallery .mh-widget-title-inner {
+.reza-editorial-collection-ad .reza-widget-title-inner,
+.reza-editorial-video-gallery .reza-widget-title-inner {
     padding: 0;
     background: transparent;
 }
 
-.reza-editorial-collection-ad .mh-widget:last-child,
-.reza-editorial-video-gallery .mh-widget:last-child {
+.reza-editorial-collection-ad .reza-widget:last-child,
+.reza-editorial-video-gallery .reza-widget:last-child {
     margin-block-end: 0;
 }
 
@@ -1211,13 +1211,13 @@ body:not(.reza-editorial) :is(.reza-spotlight-widget, .reza-posting-ads-widget, 
     border-block-start: 0;
 }
 
-.reza-editorial-widget-columns > .mh-widget {
+.reza-editorial-widget-columns > .reza-widget {
     min-width: 0;
     margin: 0;
     padding-block-end: .65rem;
 }
 
-.reza-article-list-widget .mh-widget-title {
+.reza-article-list-widget .reza-widget-title {
     margin: 0;
     padding-block: .15rem .7rem;
     border: 0;
@@ -1228,12 +1228,12 @@ body:not(.reza-editorial) :is(.reza-spotlight-widget, .reza-posting-ads-widget, 
     overflow-wrap: anywhere;
 }
 
-.reza-article-list-widget .mh-widget-title-inner {
+.reza-article-list-widget .reza-widget-title-inner {
     padding: 0;
     background: none;
 }
 
-.reza-article-list-widget .mh-widget-title a {
+.reza-article-list-widget .reza-widget-title a {
     color: inherit;
 }
 
@@ -1290,7 +1290,7 @@ body:not(.reza-editorial) :is(.reza-spotlight-widget, .reza-posting-ads-widget, 
             row-gap: 0;
         }
 
-        .reza-editorial-widget-columns > .mh-widget {
+        .reza-editorial-widget-columns > .reza-widget {
             /* One heading track and up to 50 posts, the widget's configured limit. */
             grid-row: span 51;
         }
@@ -1300,7 +1300,7 @@ body:not(.reza-editorial) :is(.reza-spotlight-widget, .reza-posting-ads-widget, 
             grid-template-rows: subgrid;
         }
 
-        .reza-editorial-widget-columns > .reza-article-list-widget > .mh-widget-title {
+        .reza-editorial-widget-columns > .reza-article-list-widget > .reza-widget-title {
             grid-row: 1;
         }
 
@@ -1314,7 +1314,7 @@ body:not(.reza-editorial) :is(.reza-spotlight-widget, .reza-posting-ads-widget, 
 
 /***** Ilmu Hadits and English-language sidebar *****/
 
-.reza-home-widgets-hadits .reza-article-list-widget > .mh-widget-title,
+.reza-home-widgets-hadits .reza-article-list-widget > .reza-widget-title,
 .reza-editorial-sidebar-heading {
     margin: 0 0 .85rem;
     padding: 0 0 .6rem;

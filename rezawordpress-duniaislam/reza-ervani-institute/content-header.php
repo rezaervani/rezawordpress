@@ -4,13 +4,13 @@
  */
 ?>
 
-<div class="mh-header-mobile-nav mh-clearfix"></div>
+<div class="reza-header-mobile-nav reza-clearfix"></div>
 
-<header class="mh-header" itemscope="itemscope" itemtype="https://schema.org/WPHeader">
+<header class="reza-header" itemscope="itemscope" itemtype="https://schema.org/WPHeader">
 
 	<?php if ( has_nav_menu( 'top_nav' ) ) : ?>
-		<div class="mh-main-nav-wrap mh-top-nav-wrap"><!-- pakai wrapper sama dengan main nav -->
-			<nav class="mh-navigation mh-main-nav mh-top-nav mh-container mh-container-inner mh-clearfix"
+		<div class="reza-main-nav-wrap reza-top-nav-wrap"><!-- pakai wrapper sama dengan main nav -->
+			<nav class="reza-navigation reza-main-nav reza-top-nav reza-container reza-container-inner reza-clearfix"
 				 itemscope="itemscope"
 				 itemtype="https://schema.org/SiteNavigationElement"
 				 aria-label="<?php esc_attr_e( 'Top Bar Menu', 'mh-magazine-lite' ); ?>">
@@ -24,12 +24,12 @@
 		</div>
 	<?php endif; ?>
 
-	<div class="mh-container mh-container-inner mh-row mh-clearfix">
+	<div class="reza-container reza-container-inner reza-row reza-clearfix">
 		<?php mh_magazine_lite_custom_header(); ?>
 	</div>
 
-	<div class="mh-main-nav-wrap">
-		<nav class="mh-navigation mh-main-nav mh-container mh-container-inner mh-clearfix"
+	<div class="reza-main-nav-wrap">
+		<nav class="reza-navigation reza-main-nav reza-container reza-container-inner reza-clearfix"
 			 itemscope="itemscope"
 			 itemtype="https://schema.org/SiteNavigationElement"
 			 aria-label="<?php esc_attr_e( 'Main Navigation', 'mh-magazine-lite' ); ?>">

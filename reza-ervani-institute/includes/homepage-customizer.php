@@ -32,7 +32,7 @@ function reza_ervani_customize_homepage($customizer) {
 
     $customizer->add_section($section, array(
         'title' => __('Kategori Beranda', 'mh-healthmag'),
-        'panel' => 'mh_theme_options',
+        'panel' => 'reza_theme_options',
     ));
 
     $editorial_controls = array(
@@ -97,7 +97,7 @@ function reza_ervani_customize_home_ad($customizer) {
     $customizer->add_section($section, array(
         'title' => __('Iklan Beranda', 'mh-healthmag'),
         'description' => __('Slot responsif setelah Fiqh Muyassar, menggunakan skrip AdSense yang sudah terpasang di situs.', 'mh-healthmag'),
-        'panel' => 'mh_theme_options',
+        'panel' => 'reza_theme_options',
     ));
 
     $customizer->add_setting('reza_ervani_home_adsense_publisher', array(

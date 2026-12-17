@@ -58,6 +58,9 @@ https://pixabay.com/de/skater-park-urban-stra%C3%9Fe-bande-1443435/
 Changelog
 ==================================
 
+= v2.1.7 =
+* Gunakan nama Reza untuk aset, ID, kelas HTML, dan tampilan thumbnail tema.
+
 = v2.1.6 =
 * Tampilkan versi tema aktif pada footer situs dan arsip tanggal.
 

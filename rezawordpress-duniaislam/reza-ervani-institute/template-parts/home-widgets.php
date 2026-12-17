@@ -28,7 +28,7 @@ $column_areas = array_intersect($content_areas, array('home-3', 'home-4'));
                 <?php if ($column_areas) : ?>
                     <div class="reza-home-widget-columns">
                         <?php foreach ($column_areas as $area) : ?>
-                            <div class="mh-widget-col-1">
+                            <div class="reza-widget-col-1">
                                 <?php dynamic_sidebar($area); ?>
                             </div>
                         <?php endforeach; ?>
@@ -45,7 +45,7 @@ $column_areas = array_intersect($content_areas, array('home-3', 'home-4'));
             </div>
         <?php endif; ?>
         <?php if ($has_sidebar) : ?>
-            <div class="mh-widget-col-1 reza-home-sidebar<?php echo $english_sections ? ' reza-home-sidebar-english' : ''; ?>">
+            <div class="reza-widget-col-1 reza-home-sidebar<?php echo $english_sections ? ' reza-home-sidebar-english' : ''; ?>">
                 <?php if ($english_sections) : ?>
                     <?php get_template_part('template-parts/editorial', 'sidebar-lists', array('sections' => $english_sections)); ?>
                 <?php endif; ?>
